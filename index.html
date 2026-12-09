@@ -229,7 +229,6 @@
     .query-ticket-id { margin-top: 3px; }
     .query-shortcuts { margin-top: 4px; }
     #query-error { margin-top: 8px; }
-    .routing-details p { color: var(--muted); }
     .hero-art { width: min(42vw, 435px); }
     @media (max-width: 540px) { .hero-art { width: 31%; } }
   </style>
@@ -278,6 +277,9 @@
           <button class="category" type="button" data-category="repair" aria-controls="entry-form-panel">
             <span class="icon-box" aria-hidden="true"><span class="icon i-repair"></span></span><span class="category-text"><strong>设施报修</strong><small>灯具、桌椅等设施故障</small></span><span class="category-arrow" aria-hidden="true">›</span>
           </button>
+          <button class="category" type="button" data-category="complaint" aria-controls="entry-form-panel">
+            <span class="icon-box" aria-hidden="true"><span class="icon i-chat"></span></span><span class="category-text"><strong>服务投诉</strong><small>反映服务中遇到的问题</small></span><span class="category-arrow" aria-hidden="true">›</span>
+          </button>
           <button class="category" type="button" data-category="purchase" aria-controls="purchase-panel">
             <span class="icon-box" aria-hidden="true"><span class="icon i-book"></span></span><span class="category-text"><strong>资源荐购</strong><small>前往馆方荐购平台</small></span><span class="category-arrow" aria-hidden="true">›</span>
           </button>
@@ -301,9 +303,8 @@
               <p class="field-error" id="campus-error" hidden></p>
             </div>
             <div class="field">
-              <label for="specific-location">具体位置</label>
-              <input id="specific-location" name="location" type="text" required maxlength="80" placeholder="楼层、座位或网页名称" autocomplete="off">
-              <p class="field-error" id="specific-location-error" hidden></p>
+              <label for="specific-location">具体位置（选填）</label>
+              <input id="specific-location" name="location" type="text" maxlength="80" placeholder="楼层、座位或网页名称" autocomplete="off">
             </div>
             <div class="field">
               <label for="occurred-at">发生时间</label>
@@ -313,16 +314,13 @@
             </div>
             <div id="dynamic-fields" class="dynamic-fields"></div>
           </div>
-          <details class="routing-details" id="entry-routing">
-            <summary>查看建议办理部门</summary>
-            <p id="route-hint"></p>
-          </details>
           <div class="form-actions"><button class="button" type="submit">提交反馈</button></div>
         </form>
       </section>
       <section class="panel entry-card" id="receipt" aria-labelledby="receipt-heading" hidden>
         <h2 id="receipt-heading" tabindex="-1">反馈已登记</h2>
         <p class="receipt-summary" id="receipt-summary"></p>
+        <p class="subline" id="receipt-timing"></p>
         <p class="receipt-label">反馈编号</p>
         <code class="receipt-number" id="receipt-number"></code>
         <div class="action-row">
@@ -375,12 +373,29 @@
         <section class="panel">
           <h2 id="staff-heading" tabindex="-1">馆员模拟处理</h2>
           <p class="subline">选择一条反馈，更新办理状态并回复读者。部门归口为演示设置。</p>
+          <details id="intake-panel">
+            <summary>补录其他渠道的反馈</summary>
+            <p class="subline">每件事登记一条。整理好读者反映的问题后，将生成的编号告知读者。</p>
+            <form id="intake-form">
+              <div class="fields">
+                <div class="field"><label for="intake-channel">来源渠道</label><select id="intake-channel" required></select></div>
+                <div class="field"><label for="intake-category">事项类型</label><select id="intake-category" required></select></div>
+                <div class="field span"><label for="intake-text">反馈摘要</label><textarea id="intake-text" required maxlength="500" placeholder="一条记录写一件事，请使用虚构信息"></textarea></div>
+                <div class="field"><label for="intake-campus">涉及馆区</label><select id="intake-campus"></select></div>
+                <div class="field"><label for="intake-time">发生时间（选填）</label><input id="intake-time" type="datetime-local"></div>
+                <div class="field span"><label for="intake-location">具体位置（选填）</label><input id="intake-location" maxlength="80"></div>
+              </div>
+              <button class="button" type="submit">登记并生成编号</button>
+            </form>
+          </details>
+          <p id="intake-receipt" role="status" class="status-line"></p>
           <div class="fields"><div class="field span"><label for="staff-ticket">选择反馈</label><select id="staff-ticket"></select></div></div>
           <div id="staff-detail"></div>
           <form id="staff-form">
             <div class="fields">
               <div class="field"><label for="staff-department">办理部门（演示）</label><select id="staff-department" name="department" required></select></div>
               <div class="field"><label for="staff-status">办理状态</label><select id="staff-status" name="status" required></select></div>
+              <div class="field span"><label for="staff-eta">告知读者预计周期（选填）</label><input id="staff-eta" maxlength="100" placeholder="例如：后勤已接单，预计周五前反馈检修进展"></div>
               <div class="field span"><label for="staff-reply">结果回复</label><textarea id="staff-reply" name="reply" maxlength="500" aria-describedby="staff-reply-hint" placeholder="写明已处理的事项、结果或后续安排"></textarea><p class="field-help" id="staff-reply-hint">办结时须填写回复，读者凭编号可查看。</p></div>
             </div>
             <div class="action-row"><button class="button" type="submit">保存演示处理</button><button type="button" id="staff-query" class="button button-secondary">查看读者侧结果</button><p id="staff-save-message" role="status"></p></div>
@@ -403,6 +418,7 @@
   const campuses = {
     jinnan: { label: "津南校区 · 中心馆", readerServices: "读者服务一部" },
     balitai: { label: "八里台校区 · 逸夫馆", readerServices: "读者服务二部" },
+    unknown: { label: "馆区待核实", readerServices: "读者服务岗" },
     online: { label: "线上服务 / 其他", readerServices: "读者服务岗" }
   };
 
@@ -421,7 +437,7 @@
   const categories = {
     consultation: {
       label: "日常咨询",
-      question: "你想咨询什么？",
+      question: "有什么可以帮您的吗？",
       example: "例如，校外访问电子期刊时，应该从哪里登录？",
       fields: [
         { key: "topic", label: "咨询主题", options: ["借阅与入馆", "开放时间与空间预约", "数据库访问故障", "资源使用与检索", "其他咨询"] }
@@ -451,8 +467,27 @@
       ],
       department: (_campus, fields) => fields.equipment === "网络 / 自助设备" ? "网络技术部" : "馆舍设施联络岗"
     },
+    complaint: {
+      label: "服务投诉", question: "方便说说您遇到的情况吗？",
+      example: "可以写下事情经过，以及您希望得到怎样的回复。",
+      fields: [], department: campus => campus.readerServices
+    },
     purchase: { label: "资源荐购" }
   };
+
+  function timingFor(ticket) {
+    if (ticket.estimate) return "馆员预计（演示）：" + ticket.estimate;
+    if (ticket.coordination || ticket.history.some(event => event.status === "coordinating")) {
+      return "已登记。待协同方确认后，馆员会在这里告知预计周期。";
+    }
+    const guidance = {
+      consultation: "简单咨询参考 1–2 个工作日回复。",
+      repair: "常规故障参考 3–5 个工作日办理。需要校外厂商或学校后勤配合时，另行告知预计周期。",
+      suggestion: "馆员先评估建议是否可行，再告知后续安排和预计周期。",
+      complaint: "馆员先核实事情经过，再告知回复时间。"
+    };
+    return "试点参考 · " + guidance[ticket.category];
+  }
 
   function routeFor(category, campusKey, fields) {
     const campus = campuses[campusKey];
@@ -475,7 +510,7 @@
       createdAt: "2026-11-25T09:10:00+08:00",
       reply: "已更换三楼东区 E12 座位旁的阅读灯，并完成现场测试。该座位照明已恢复。感谢你提供具体位置。",
       history: [
-        { status: "accepted", at: "2026-11-25T09:10:00+08:00", note: "已登记，建议归口至馆舍设施联络岗。" },
+        { status: "accepted", at: "2026-11-25T09:10:00+08:00", note: "已收到报修并生成编号。" },
         { status: "processing", at: "2026-11-25T10:05:00+08:00", note: "馆舍设施联络岗已到场核对故障位置。" },
         { status: "coordinating", at: "2026-11-25T11:30:00+08:00", note: "已协调维修人员更换故障灯具。" },
         { status: "closed", at: "2026-11-26T14:20:00+08:00", note: "现场测试完成，已发布个体回复。" }
@@ -495,7 +530,7 @@
       createdAt: "2026-11-27T13:20:00+08:00",
       reply: "",
       history: [
-        { status: "accepted", at: "2026-11-27T13:20:00+08:00", note: "已登记，建议归口至读者服务二部。" },
+        { status: "accepted", at: "2026-11-27T13:20:00+08:00", note: "已收到建议并生成编号。" },
         { status: "processing", at: "2026-11-27T15:00:00+08:00", note: "读者服务二部正在核对入口导览和楼层指引。" }
       ]
     }]
@@ -503,22 +538,22 @@
   let nextTicket = 3;
 
   function createTicket(values) {
+    const words = Array.from(values.description.replace(/\s+/g, " "));
+    const subject = words.length > 32 ? words.slice(0, 32).join("") + "…" : words.join("");
     const id = "DEMO-" + String(nextTicket++).padStart(4, "0");
     const createdAt = new Date().toISOString();
     const department = routeFor(values.category, values.campus, values.fields);
     const coordination = categories[values.category].coordination?.(values.fields);
-    const note = coordination
-      ? "已登记，建议由" + department + "先行排查，" + coordination + "协助。"
-      : "已登记，建议归口至" + department + "。";
+    const note = values.source ? "馆员已补录并生成反馈编号。" : "已收到您的反馈。";
     const ticket = {
-      ...values, id, createdAt, department, coordination, status: "accepted", reply: "",
+      ...values, subject, id, createdAt, department, coordination, status: "accepted", reply: "",
       history: [{ status: "accepted", at: createdAt, note }]
     };
     tickets.set(id, ticket);
     return ticket;
   }
 
-  function changeTicket(ticket, status, department, reply) {
+  function changeTicket(ticket, status, department, reply, estimate) {
     if (ticket.status === "closed") return false;
     const notes = [];
     if (department !== ticket.department) notes.push("已转办给" + department + "。");
@@ -534,8 +569,9 @@
     if (reply !== ticket.reply && status !== "closed") {
       notes.push(reply ? "已发布阶段回复。" : "已撤下阶段回复。");
     }
+    if (estimate !== (ticket.estimate || "")) notes.push(estimate ? "预计周期更新为：" + estimate : "预计周期待重新确认。");
     if (!notes.length) return false;
-    Object.assign(ticket, { status, department, reply });
+    Object.assign(ticket, { status, department, reply, estimate });
     ticket.history.push({ status, at: new Date().toISOString(), note: notes.join("") });
     return true;
   }
@@ -621,14 +657,6 @@
     ));
   }
 
-  function updateRoute() {
-    const fields = readSubtype();
-    const department = routeFor(selectedCategory, campusControl.value, fields);
-    const coordination = categories[selectedCategory].coordination?.(fields);
-    const name = coordination ? department + "（" + coordination + "协助）" : department;
-    get("route-hint").textContent = name ? name + "。实际分工待馆方确认。" : "选择馆区后可查看演示分派。";
-  }
-
   function renderFields(fields) {
     dynamicFields.replaceChildren();
     for (const definition of fields) {
@@ -660,7 +688,6 @@
     get("form-category").textContent = category.label;
     get("description-label").textContent = category.question;
     descriptionControl.placeholder = category.example;
-    get("entry-routing").open = false;
     renderFields(category.fields);
     entryForm.reset();
     occurredAtControl.value = deviceTime();
@@ -668,7 +695,6 @@
       entryForm.elements.namedItem(name).value = value;
     }
     for (const control of entryForm.querySelectorAll("[required]")) showFieldError(control, "");
-    updateRoute();
     showEntryPanel("form");
   }
 
@@ -686,7 +712,6 @@
   const emptyFieldMessages = {
     description: "请写下你要反馈的事情。",
     campus: "请选择馆区。线上遇到的问题可以选“线上服务 / 其他”。",
-    "specific-location": "请填写楼层、座位或网页名称。",
     "occurred-at": "请选择完整的日期和时间。"
   };
 
@@ -721,16 +746,15 @@
       return;
     }
     const description = descriptionControl.value.trim();
-    const words = Array.from(description.replace(/\s+/g, " "));
-    const subject = words.length > 32 ? words.slice(0, 32).join("") + "…" : words.join("");
     const ticket = createTicket({
       category: selectedCategory, campus: campusControl.value, fields: readSubtype(),
-      subject, description, occurredAt: occurredAtControl.value, location: locationControl.value.trim()
+      description, occurredAt: occurredAtControl.value, location: locationControl.value.trim()
     });
     entryDrafts.delete(selectedCategory);
     receiptId = ticket.id;
     staffTicketId = ticket.id;
     get("receipt-number").textContent = ticket.id;
+    get("receipt-timing").textContent = timingFor(ticket);
     get("receipt-summary").textContent = categories[selectedCategory].label + " · " + ticket.subject;
     get("copy-status").textContent = "";
     showEntryPanel("receipt");
@@ -786,8 +810,8 @@
     return [
       ["事项类型", categories[ticket.category].label],
       ["馆区 / 场景", campuses[ticket.campus].label],
-      ["发生时间", ticket.occurredAt.replace("T", " ")],
-      ["具体位置", ticket.location]
+      ["发生时间", ticket.occurredAt ? ticket.occurredAt.replace("T", " ") : "待核实"],
+      ["具体位置", ticket.location || "未提供"]
     ];
   }
 
@@ -812,7 +836,7 @@
   }
 
   function renderRecentTickets() {
-    const recent = [...tickets.values()].filter(ticket => !exampleTicketIds.has(ticket.id)).reverse();
+    const recent = [...tickets.values()].filter(ticket => !exampleTicketIds.has(ticket.id) && !ticket.source).reverse();
     const box = get("recent-items");
     const expanded = box.querySelector(".recent-overflow")?.open;
     get("recent-tickets").hidden = recent.length === 0;
@@ -856,6 +880,7 @@
     const awaiting = ticket.status === "coordinating" ? "馆员正在协调处理，后续回复会显示在这里。" : "馆员回复后会显示在这里。";
     reply.append(element("h4", replyTitle), element("p", ticket.reply || awaiting));
     detail.append(reply);
+    if (ticket.status !== "closed") detail.append(element("p", timingFor(ticket), "subline"));
 
     const history = element("ol", "", "ticket-history");
     for (const event of ticket.history) {
@@ -870,8 +895,7 @@
     for (const field of categories[ticket.category].fields) {
       if (ticket.fields[field.key]) rows.push([field.label, ticket.fields[field.key] || "未指定"]);
     }
-    rows.push(["反馈内容", ticket.description], ["办理部门（演示）", ticket.department]);
-    if (ticket.coordination) rows.push(["建议协同（演示）", ticket.coordination]);
+    rows.push(["反馈内容", ticket.description]);
     detail.append(disclosure("反馈详情", metadata(rows)));
     return detail;
   }
@@ -941,18 +965,20 @@
     const detail = element("article", "", "ticket-detail");
     const heading = element("div", "", "ticket-heading");
     heading.append(element("h3", ticket.subject), statusPill(ticket));
-    const rows = detailsRows(ticket);
+    const rows = [["来源渠道", ticket.source || "网页表单"], ...detailsRows(ticket)];
     if (ticket.coordination) rows.push(["建议协同（演示）", ticket.coordination]);
     for (const field of categories[ticket.category].fields) rows.push([field.label, ticket.fields[field.key] || "未指定"]);
     rows.push(["提交内容", ticket.description]);
     detail.append(heading, disclosure("查看读者填写的内容", metadata(rows)));
     get("staff-detail").replaceChildren(detail);
 
+    if (ticket.status !== "closed") detail.append(element("p", timingFor(ticket), "subline"));
     staffDepartment.value = ticket.department;
     staffStatus.value = ticket.status;
     staffReply.value = ticket.reply;
     const locked = ticket.status === "closed";
-    for (const control of [staffDepartment, staffStatus, staffReply, ...staffForm.querySelectorAll('[type="submit"]')]) {
+    get("staff-eta").value = ticket.estimate || "";
+    for (const control of [staffDepartment, staffStatus, staffReply, get("staff-eta"), ...staffForm.querySelectorAll('[type="submit"]')]) {
       control.disabled = locked;
     }
     updateReplyRule();
@@ -968,8 +994,8 @@
       staffReply.reportValidity();
       return;
     }
-    if (!changeTicket(ticket, staffStatus.value, staffDepartment.value, reply)) {
-      staffSaveMessage.textContent = "请选择新的办理状态、调整归口部门或填写回复。";
+    if (!changeTicket(ticket, staffStatus.value, staffDepartment.value, reply, get("staff-eta").value.trim())) {
+      staffSaveMessage.textContent = "请修改办理状态、部门、预计周期或回复后再保存。";
       return;
     }
     renderStaff();
@@ -978,7 +1004,38 @@
     if (ticket.status === "closed") focusAt(staffSaveMessage);
   }
 
-  setOptions(campusControl, Object.entries(campuses).map(([key, campus]) => [key, campus.label]), "请选择馆区或场景");
+  const campusOptions = Object.entries(campuses).map(([key, campus]) => [key, campus.label]);
+  setOptions(campusControl, campusOptions.filter(([key]) => key !== "unknown"), "请选择馆区或场景");
+  setOptions(get("intake-campus"), campusOptions);
+  get("intake-campus").value = "unknown";
+  const channels = ["电话", "邮件", "QQ", "座谈会", "问卷", "现场服务台", "其他"];
+  setOptions(get("intake-channel"), channels.map(name => [name, name]), "请选择来源");
+  setOptions(get("intake-category"), Object.entries(categories)
+    .filter(([key]) => key !== "purchase").map(([key, category]) => [key, category.label]), "请选择类型");
+  const intakeText = get("intake-text");
+  intakeText.addEventListener("input", () => intakeText.setCustomValidity(""));
+  get("intake-form").addEventListener("submit", event => {
+    event.preventDefault();
+    const description = intakeText.value.trim();
+    if (!description) {
+      intakeText.setCustomValidity("请填写反馈摘要。");
+      intakeText.reportValidity();
+      return;
+    }
+    const ticket = createTicket({
+      category: get("intake-category").value, campus: get("intake-campus").value,
+      fields: {}, source: get("intake-channel").value, description,
+      occurredAt: get("intake-time").value, location: get("intake-location").value.trim()
+    });
+    staffTicketId = ticket.id;
+    event.currentTarget.reset();
+    get("intake-campus").value = "unknown";
+    get("intake-panel").open = false;
+    staffSaveMessage.textContent = "";
+    renderStaff();
+    get("intake-receipt").textContent = "已补录" + ticket.source + "反馈，请将编号 " + ticket.id + " 告知读者。";
+    focusAt(get("intake-receipt"));
+  });
   setOptions(staffDepartment, departments.map(name => [name, name]));
   setOptions(staffStatus, Object.entries(statuses));
 
@@ -1002,7 +1059,6 @@
   entryForm.addEventListener("input", event => {
     if (event.target.hasAttribute("aria-invalid")) validateEntryField(event.target);
   });
-  entryForm.addEventListener("change", updateRoute);
   get("copy-receipt").addEventListener("click", copyReceipt);
   get("receipt-query").addEventListener("click", () => openQuery(receiptId));
   get("new-feedback").addEventListener("click", returnToPicker);
