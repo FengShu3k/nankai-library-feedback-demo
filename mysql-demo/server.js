@@ -268,7 +268,30 @@ function phoneNetwork() {
   return { host: selected.address, clients };
 }
 
-function livePage(template, audience, readerUrl, phoneAccess) {
+function phoneInvitation(url) {
+  if (!url) return "";
+  const qr = require("qrcode-generator")(0, "M");
+  qr.addData(url);
+  qr.make();
+  return `
+    <button type="button" id="phone-invite" class="header-tool"
+            aria-haspopup="dialog" aria-controls="phone-dialog">
+      <svg class="ui-icon" aria-hidden="true"><use href="#ui-qr"/></svg>手机扫码
+    </button>
+    <dialog id="phone-dialog" class="service-dialog invite" aria-labelledby="phone-title">
+      <div class="dialog-head">
+        <h2 id="phone-title">扫码提交反馈</h2>
+        <button type="button" class="dismiss" aria-label="关闭" data-dismiss>×</button>
+      </div>
+      <p>请先连接与电脑相同的 Wi-Fi 或热点。</p>
+      <img class="phone-qr" src="${qr.createDataURL(10, 40)}" alt="手机读者反馈入口二维码">
+      <code id="phone-url">${url}</code>
+      <button class="button" type="button" id="copy-phone-url">复制手机网址</button>
+      <p class="status-line" role="status" id="phone-copy-note"></p>
+    </dialog>`;
+}
+
+function livePage(template, audience, readerUrl, phoneAccess, phoneUrl) {
   function removeSection(html, name) {
     return html.replace(new RegExp("<!-- " + name + ":start -->[\\s\\S]*?<!-- " + name + ":end -->"), "");
   }
@@ -284,8 +307,9 @@ function livePage(template, audience, readerUrl, phoneAccess) {
   return ["reader-nav", "reader-content", "reader-hero"].reduce(removeSection, html)
     .replace("script-src 'unsafe-inline'", "script-src 'self' 'unsafe-inline'")
     .replace("style-src 'unsafe-inline'", "style-src 'self' 'unsafe-inline'")
-    .replace("</head>", '  <link rel="stylesheet" href="/staff-dashboard.css">\n</head>')
-    .replace("<!-- dashboard-script -->", '<script src="/staff-dashboard.js"></script>')
+    .replace("</head>", '  <link rel="stylesheet" href="/staff-dashboard.css">\n  <link rel="stylesheet" href="/staff-workflow.css">\n</head>')
+    .replace("<!-- dashboard-script -->", '<script src="/staff-dashboard.js"></script>\n  <script src="/staff-workflow.js"></script>')
+    .replace("<!-- phone-invitation -->", () => phoneInvitation(phoneUrl))
     .replace('data-storage="mysql"', 'data-storage="mysql" data-reader-url="' + readerUrl + '"')
     .replace("<title>读者反馈", "<title>馆员工作台")
     .replace(">读者反馈</h1>", ">馆员工作台</h1>")
@@ -314,7 +338,7 @@ function createApp({ pool, port, host, clients, html, audience, recoverLocalData
   app.get("/", (_req, res) => res.type("html").send(html));
   app.get("/index.html", (_req, res) => res.type("html").send(html));
   if (audience === "staff") {
-    for (const asset of ["staff-dashboard.js", "staff-dashboard.css"]) {
+    for (const asset of ["staff-dashboard.js", "staff-dashboard.css", "staff-workflow.js", "staff-workflow.css"]) {
       app.get("/" + asset, (_req, res) => res.sendFile(path.join(__dirname, asset)));
     }
   }
@@ -398,6 +422,7 @@ async function start(options, recoverLocalDatabase) {
   const template = fs.readFileSync(path.join(__dirname, "..", "index.html"), "utf8");
   const readerUrl = "http://" + webHost + ":" + readerPort;
   const phone = phoneNetwork();
+  const phoneUrl = phone ? "http://" + phone.host + ":" + readerPort + "/" : "";
   const pool = mysql.createPool({
     ...options, timezone: "Z", charset: "utf8mb4", connectionLimit: 5, connectTimeout: 5000
   });
@@ -411,7 +436,7 @@ async function start(options, recoverLocalDatabase) {
     ];
     if (phone) sites.push({ audience: "reader", ...phone, port: readerPort });
     for (const { audience, host, port, clients } of sites) {
-      const html = livePage(template, audience, readerUrl, Boolean(clients));
+      const html = livePage(template, audience, readerUrl, Boolean(clients), phoneUrl);
       const app = createApp({ pool, port, host, clients, html, audience, recoverLocalDatabase });
       const server = await new Promise((resolve, reject) => {
         const listener = app.listen(port, host, error => error ? reject(error) : resolve(listener));
@@ -425,7 +450,7 @@ async function start(options, recoverLocalDatabase) {
   }
   console.log("读者反馈已启动 " + readerUrl);
   console.log("馆员工作台已启动 http://" + webHost + ":" + staffPort);
-  if (phone) console.log("手机反馈入口（连接同一网络） http://" + phone.host + ":" + readerPort + "/");
+  if (phoneUrl) console.log("手机反馈入口（连接同一网络） " + phoneUrl);
   return listeners;
 }
 
