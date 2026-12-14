@@ -5,6 +5,7 @@ const { networkInterfaces } = require("node:os");
 const path = require("node:path");
 const express = require("express");
 const mysql = require("mysql2/promise");
+const { staffPage, withoutSections } = require("./staff-page.cjs");
 
 const categoryCodes = new Map([
   ["consultation", "ZX"], ["suggestion", "JY"], ["repair", "BX"], ["complaint", "TS"]
@@ -292,31 +293,26 @@ function phoneInvitation(url) {
 }
 
 function livePage(template, audience, readerUrl, phoneAccess, phoneUrl) {
-  function removeSection(html, name) {
-    return html.replace(new RegExp("<!-- " + name + ":start -->[\\s\\S]*?<!-- " + name + ":end -->"), "");
-  }
-  const html = template.replace('data-storage="memory"', 'data-storage="mysql"')
+  const html = template
     .replace("connect-src 'none'", "connect-src 'self'")
     .replace("本页体验 · 请勿填写真实个人信息，刷新即清除本页记录。", "本机环境 · 请勿填写真实个人信息。");
   if (audience === "reader") {
-    const readerPage = ["demo-nav", "staff-content", "staff-hero"].reduce(removeSection, html);
+    const readerPage = withoutSections(html, ["demo-nav", "staff-content", "staff-hero"])
+      .replace('data-storage="memory"', 'data-storage="mysql"');
     return phoneAccess ? readerPage
       .replace('data-storage="mysql"', 'data-storage="mysql" data-phone-access="true"')
       .replace("本机环境 · 请勿填写真实个人信息。", "手机联机试用 · 请勿填写真实个人信息。") : readerPage;
   }
-  return ["reader-nav", "reader-content", "reader-hero"].reduce(removeSection, html)
+  const shared = html
     .replace("script-src 'unsafe-inline'", "script-src 'self' 'unsafe-inline'")
-    .replace("style-src 'unsafe-inline'", "style-src 'self' 'unsafe-inline'")
-    .replace("</head>", '  <link rel="stylesheet" href="/staff-dashboard.css">\n  <link rel="stylesheet" href="/staff-workflow.css">\n</head>')
-    .replace("<!-- dashboard-script -->", '<script src="/staff-dashboard.js"></script>\n  <script src="/staff-workflow.js"></script>')
-    .replace("<!-- phone-invitation -->", () => phoneInvitation(phoneUrl))
-    .replace('data-storage="mysql"', 'data-storage="mysql" data-reader-url="' + readerUrl + '"')
-    .replace("<title>读者反馈", "<title>馆员工作台")
-    .replace(">读者反馈</h1>", ">馆员工作台</h1>")
-    .replace('<span aria-current="page">读者反馈</span>', '<span aria-current="page">馆员工作台</span>')
-    .replace('class="hero-staff" hidden', 'class="hero-staff"')
-    .replace("跳到读者反馈", "跳到馆员工作台")
-    .replace('id="view-staff" aria-labelledby="staff-heading" hidden', 'id="view-staff" aria-labelledby="staff-heading"');
+    .replace("style-src 'unsafe-inline'", "style-src 'self' 'unsafe-inline'");
+  return staffPage(shared, {
+    storage: "mysql",
+    readerUrl,
+    invitation: phoneInvitation(phoneUrl),
+    head: '  <link rel="stylesheet" href="/staff-dashboard.css">\n  <link rel="stylesheet" href="/staff-workflow.css">',
+    scripts: '<script src="/staff-dashboard.js"></script>\n  <script src="/staff-workflow.js"></script>'
+  });
 }
 
 function createApp({ pool, port, host, clients, html, audience, recoverLocalDatabase }) {

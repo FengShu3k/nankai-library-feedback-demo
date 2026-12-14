@@ -2,7 +2,9 @@
 
 《图书馆与档案馆管理》课程原型。读者可以提交咨询、建议、报修和服务投诉，凭编号查询进度和回复。馆员模拟入口可演示分派、转办、状态更新与办结。资源荐购链接通往馆方现有服务。
 
-打开 `index.html` 即可本地体验。GitHub Pages 提供[读者反馈](https://fengshu3k.github.io/nankai-library-feedback-demo/)和[馆员模拟工作台](https://fengshu3k.github.io/nankai-library-feedback-demo/?view=staff)两个直达入口。在「查进度」选择「查看办结示例」，可直接查看 `DEMO-0001` 的处理结果。提交新反馈后，可从「本次提交」找回记录。
+GitHub Pages 提供[读者反馈](https://fengshu3k.github.io/nankai-library-feedback-demo/)和[独立馆员工作台](https://fengshu3k.github.io/nankai-library-feedback-demo/staff.html)。本地可以直接打开 `index.html` 或 `staff.html`。在读者反馈的「查进度」选择「查看办结示例」，可直接查看 `DEMO-0001` 的处理结果。
+
+静态馆员工作台包含概览、反馈办理、事项匹配、编号规则。可以分派、转办、补录和预览回复。两端各用本页模拟数据，刷新后恢复样例。更改共享界面或馆员样例后，运行 `node scripts/build-staff-demo.cjs` 更新 `staff.html`。
 
 演示请使用虚构信息。草稿和反馈仅保存在当前页面内存，刷新即重置。馆员处理、部门分派和回复均为课程模拟。页面使用独立静态 HTML，可在网站地址后加 `?embed=1` 切换为紧凑的嵌入模式。
 

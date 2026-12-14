@@ -1140,7 +1140,8 @@
   }
 
   const get = id => document.getElementById(id);
-  const mysqlMode = document.body.dataset.storage === "mysql";
+  const staffDemo = document.body.dataset.storage === "staff-demo";
+  const mysqlMode = document.body.dataset.storage === "mysql" || staffDemo;
   const phoneAccess = document.body.dataset.phoneAccess === "true";
   if (mysqlMode) {
     const [consultationTopic] = categories.consultation.fields;
@@ -1194,6 +1195,7 @@
   const queryRefreshNote = "停留在此页时，进度和馆员回复会自动更新。";
 
   async function api(path, method = "GET", values, headers = {}) {
+    if (staffDemo) return window.staffDemoData.request(path, method, values, headers);
     const response = await fetch("/api" + path, {
       method,
       headers: values ? { ...headers, "Content-Type": "application/json" } : headers,
@@ -2195,9 +2197,11 @@
     actionHint.textContent = !active ? "可查看读者看到的办理进度和回复。" :
       ticket.department ? "变更部门时转办，回复读者时保存办理进展。" : "核对左侧建议后，选择实际办理部门。";
 
-    const preview = new URL(document.body.dataset.readerUrl);
-    preview.hash = new URLSearchParams({ feedback: ticket.id }).toString();
-    get("staff-query-live").href = preview.href;
+    if (!staffDemo) {
+      const preview = new URL(document.body.dataset.readerUrl);
+      preview.hash = new URLSearchParams({ feedback: ticket.id }).toString();
+      get("staff-query-live").href = preview.href;
+    }
 
     const detail = element("article", "", "ticket-detail staff-desk-ticket");
     const heading = element("div", "", "ticket-heading");
@@ -2428,7 +2432,8 @@
     const state = online ? "ok" : "retry";
     if (indicator.dataset.state !== state) {
       indicator.dataset.state = state;
-      indicator.textContent = online ? "自动同步中" : "正在重连";
+      indicator.textContent = online ? (staffDemo ? "模拟台账" : "自动同步中") :
+        (staffDemo ? "暂时无法读取" : "正在重连");
     }
     const summary = get("staff-summary");
     if (online) {
@@ -2622,7 +2627,7 @@
       views.staff.setAttribute("aria-labelledby", "page-heading");
       get("staff-page-nav").hidden = false;
       showStaffPage("overview");
-      window.staffWorkflow?.init({ categories, campuses, statuses, hasStaffDraft, renderStaffList });
+      window.staffWorkflow?.init({ categories, campuses, statuses, hasStaffDraft, renderStaffList, staffDemo });
       get("staff-heading").textContent = "反馈办理";
       get("staff-intro").textContent = "按分类、状态或部门定位反馈。列表会自动更新。";
       get("staff-live-tools").hidden = false;
@@ -2658,10 +2663,25 @@
         renderLiveTicket(null);
         refreshStaff();
       });
-      window.setInterval(() => refreshStaff(undefined, { automatic: true }), 3000);
-      document.addEventListener("visibilitychange", () => {
-        if (!document.hidden) refreshStaff(undefined, { automatic: true });
-      });
+      if (staffDemo) {
+        get("staff-query-live").addEventListener("click", async () => {
+          if (!liveTicket) return;
+          const dialog = get("staff-local-preview");
+          const result = get("staff-local-preview-result");
+          try {
+            const ticket = await window.staffDemoData.publicTicket(liveTicket.id);
+            result.replaceChildren(renderTicket(ticket));
+          } catch (error) {
+            result.replaceChildren(element("p", errorText(error), "inline-error"));
+          }
+          if (!dialog.open) dialog.showModal();
+        });
+      } else {
+        window.setInterval(() => refreshStaff(undefined, { automatic: true }), 3000);
+        document.addEventListener("visibilitychange", () => {
+          if (!document.hidden) refreshStaff(undefined, { automatic: true });
+        });
+      }
       get("staff-assign").addEventListener("click", () => saveLiveUpdate("assign"));
       renderLiveTicket(null);
     }
@@ -2758,9 +2778,8 @@
     });
     showEntryPanel("picker", false);
     const receipt = mysqlMode ? new URLSearchParams(location.hash.slice(1)).get("feedback") : null;
-    const staffDemo = !mysqlMode && new URLSearchParams(location.search).get("view") === "staff";
     if (receipt) openQuery(receipt);
-    else showView(staffDemo ? "staff" : "entry", false);
+    else showView("entry", false);
   }
 
   for (const button of viewButtons) {
@@ -2783,6 +2802,7 @@
       ["想推荐一本书怎么办？", "打开「资源荐购」，根据图书或资源类型选择馆方提供的对应渠道。"]
     ];
     const help = staffView && mysqlMode ? staffGuide : readerGuide;
+    if (staffDemo) help.push(["演示操作会保存到哪里？", "这一页使用虚构反馈。刷新页面即可恢复样例，办理结果可在「查看读者侧进度」里预览。"]);
     content.replaceChildren();
     for (const [question, answer] of help) {
       const item = element("details");

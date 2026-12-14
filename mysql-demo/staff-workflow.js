@@ -174,7 +174,8 @@
     clearFilters.hidden = !filtered;
     queue.hidden = entries.length === 0;
     queueEmpty.hidden = entries.length > 0;
-    updateText(queueEmpty, filtered ? "试试其他关键词，或清空筛选。" : "读者提交后，反馈会自动出现在这里。");
+    updateText(queueEmpty, filtered ? "试试其他关键词，或清空筛选。" :
+      context.staffDemo ? "点击「补录反馈」登记一条演示反馈。" : "读者提交后，反馈会自动出现在这里。");
     if (focused && focused !== document.activeElement) {
       const next = focused.isConnected ? focused : rows.get(selected)?.control || get("staff-search");
       next.focus({ preventScroll: true });
