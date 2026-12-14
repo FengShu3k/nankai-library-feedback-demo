@@ -5205,7 +5205,7 @@
       message.textContent = "请复制上方已选中的网址。";
     }
   });
-  if (views.staff) initializeStaff();
+  if (views.staff && mysqlMode) initializeStaff();
   if (views.entry) initializeReader();
   else showView("staff", false);
 })();

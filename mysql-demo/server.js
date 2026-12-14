@@ -297,7 +297,7 @@ function livePage(template, audience, readerUrl, phoneAccess, phoneUrl) {
     .replace("connect-src 'none'", "connect-src 'self'")
     .replace("本页体验 · 请勿填写真实个人信息，刷新即清除本页记录。", "本机环境 · 请勿填写真实个人信息。");
   if (audience === "reader") {
-    const readerPage = withoutSections(html, ["demo-nav", "staff-content", "staff-hero"])
+    const readerPage = withoutSections(html, ["staff-content", "staff-hero"])
       .replace('data-storage="memory"', 'data-storage="mysql"');
     return phoneAccess ? readerPage
       .replace('data-storage="mysql"', 'data-storage="mysql" data-phone-access="true"')

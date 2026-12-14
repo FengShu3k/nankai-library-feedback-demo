@@ -627,9 +627,6 @@
     <div class="wrap nav-row">
       <button type="button" class="nav-button" data-view="entry" aria-controls="view-entry" aria-current="page"><svg class="ui-icon" aria-hidden="true"><use href="#ui-edit"/></svg>我要反馈</button>
       <button type="button" class="nav-button" data-view="query" aria-controls="view-query"><svg class="ui-icon" aria-hidden="true"><use href="#ui-search"/></svg>查进度</button>
-      <!-- demo-nav:start -->
-      <button type="button" class="nav-button staff-nav" data-view="staff" aria-controls="view-staff"><span class="icon i-staff" aria-hidden="true"></span>馆员模拟</button>
-      <!-- demo-nav:end -->
     </div>
   </nav>
   <!-- reader-nav:end -->
@@ -2832,7 +2829,7 @@
       message.textContent = "请复制上方已选中的网址。";
     }
   });
-  if (views.staff) initializeStaff();
+  if (views.staff && mysqlMode) initializeStaff();
   if (views.entry) initializeReader();
   else showView("staff", false);
 })();

@@ -1,6 +1,6 @@
 # 南开大学图书馆读者反馈演示
 
-《图书馆与档案馆管理》课程原型。读者可以提交咨询、建议、报修和服务投诉，凭编号查询进度和回复。馆员模拟入口可演示分派、转办、状态更新与办结。资源荐购链接通往馆方现有服务。
+《图书馆与档案馆管理》课程原型。读者可以提交咨询、建议、报修和服务投诉，凭编号查询进度和回复。馆员在独立工作台演示分派、转办、状态更新与办结。资源荐购链接通往馆方现有服务。
 
 GitHub Pages 提供[读者反馈](https://fengshu3k.github.io/nankai-library-feedback-demo/)和[独立馆员工作台](https://fengshu3k.github.io/nankai-library-feedback-demo/staff.html)。本地可以直接打开 `index.html` 或 `staff.html`。在读者反馈的「查进度」选择「查看办结示例」，可直接查看 `DEMO-0001` 的处理结果。
 
