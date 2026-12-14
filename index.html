@@ -2758,8 +2758,9 @@
     });
     showEntryPanel("picker", false);
     const receipt = mysqlMode ? new URLSearchParams(location.hash.slice(1)).get("feedback") : null;
+    const staffDemo = !mysqlMode && new URLSearchParams(location.search).get("view") === "staff";
     if (receipt) openQuery(receipt);
-    else showView("entry", false);
+    else showView(staffDemo ? "staff" : "entry", false);
   }
 
   for (const button of viewButtons) {
