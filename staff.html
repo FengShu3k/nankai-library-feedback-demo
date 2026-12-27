@@ -158,6 +158,21 @@
     .category.has-draft .category-text strong::after { content: "草稿"; margin-left: .65em; border-radius: 5px; padding: 3px 7px; vertical-align: .22em; font-size: 12px; color: var(--accent); background: var(--wash); }
     .purchase-choice { --accent: #81512b; --shade: #d8b995; grid-column: 1/-1; display: flex; flex-direction: row; align-items: center; gap: 22px; background: linear-gradient(110deg,#fcf4e8,#fffaf4); border-color: #eadfcf; padding: 11px 26px; min-height: 96px; }
     .purchase-choice .category-text strong { color: #533827; font-size: 19px; }
+    .assistant-choice { background: #faf6fb; border-color: #e4d7e3; min-height: 78px; }
+    .assistant-choice .category-text strong, .assistant-choice .purchase-go { color: var(--plum); }
+    .assistant-choice .ui-icon { flex: none; }
+    .assistant-choice > .ui-icon { width: 34px; height: 34px; color: var(--plum); }
+    #assistant-contacts { margin: 16px 0; padding: 16px 20px; background: var(--tint); border-radius: 10px; }
+    #assistant-contacts h3 { color: var(--plum); font-size: 18px; margin: 0; }
+    #contact-list { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,280px),1fr)); gap: 10px; }
+    #contact-list:not(:empty) { margin-top: 12px; }
+    #contact-list details { grid-column: 1/-1; }
+    #contact-list details article { margin-top: 8px; }
+    .contact-person { padding: 12px 16px; background: white; border-radius: 8px; overflow-wrap: anywhere; }
+    .contact-account { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+    .contact-account span { overflow-wrap: anywhere; user-select: all; }
+    .contact-account button { font-size: 15px; min-height: 34px; }
+    #contact-hint { margin: 5px 0 0; }
     .purchase-choice .category-text small { margin-top: 1px; color: #705c4e; }
     .book-art { flex: none; width: 95px; height: 70px; }
     .purchase-go { margin-left: auto; display: inline-flex; align-items: center; gap: 12px; font-size: 15px; color: #80522a; font-weight: 600; }
@@ -1944,6 +1959,46 @@
   .wf-codes dd { font-size: 14px; }
 }
 
+#assistant-roster {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 325px), 1fr));
+  gap: 16px;
+  margin-top: 20px;
+}
+.assistant-card {
+  padding: 18px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  overflow-wrap: anywhere;
+}
+.assistant-card strong { font-size: 19px; }
+.assistant-card .form-header span { font-size: 14px; color: var(--muted); }
+.assistant-card .form-header .published { color: #175841; font-weight: 600; }
+.assistant-card .assignment { margin-block: 9px; }
+.assistant-card .accounts { border-block: 1px solid var(--line); padding-block: 7px; margin-bottom: 10px; }
+#assistant-editor { width: min(580px, calc(100% - 28px)); }
+#assistant-editor .fields { gap: 14px; margin-block: 16px; }
+#assistant-editor input[type="checkbox"] {
+  width: 19px;
+  height: 19px;
+  min-height: 0;
+  vertical-align: middle;
+  accent-color: var(--plum);
+}
+#staff-page-nav:has([data-staff-page="assistants"]) { flex-wrap: wrap; }
+@media (max-width: 950px) {
+  #staff-page-nav:has([data-staff-page="assistants"]) { gap: 6px; }
+  #staff-page-nav .nav-button { padding-inline: 3px; gap: 4px; }
+}
+@media (max-width: 760px) {
+  #staff-page-nav:has([data-staff-page="assistants"]) { display: flex; justify-content: space-between; }
+  #staff-page-nav .nav-button { font-size: 13px; }
+}
+@media (max-width: 410px) {
+  #staff-page-nav:has([data-staff-page="assistants"]) { gap: 1px; }
+  #staff-page-nav .nav-button { padding-inline: 0; font-size: 12px; }
+}
+
 
     .staff-demo-marker {
       display: inline-flex;
@@ -2976,7 +3031,7 @@
       if (!rows.has(entry.id)) rows.set(entry.id, makeRow(entry.id));
       const row = rows.get(entry.id);
       const status = entry.status === "closed" || entry.department ? entry.status : "accepted";
-      const type = context.categories[entry.category]?.label || entry.category;
+      const type = entry.topic === "图书馆助管" ? "图书馆助管" : context.categories[entry.category]?.label || entry.category;
       const hint = draft === entry ? "筛选外 · 草稿" : unseen.has(entry.id) ? "新反馈 · " + type : type;
       updateText(row.type, hint);
       updateText(row.title, entry.subject || "无标题反馈");
@@ -3347,6 +3402,164 @@
 })();
 
 </script>
+<script>
+(() => {
+  "use strict";
+  const get = id => document.getElementById(id);
+  let api, campuses, editing, demo, copyAccount;
+  let rows = [];
+  let revision = 0;
+
+  function init(options) {
+    ({api, campuses, demo, copyAccount} = options);
+    const tab = document.createElement("button");
+    tab.className = "nav-button";
+    tab.type = "button";
+    tab.dataset.staffPage = "assistants";
+    tab.setAttribute("aria-controls", "staff-assistants");
+    tab.innerHTML = '<svg class="ui-icon" aria-hidden="true"><use href="#ui-list"/></svg>图书馆助管';
+    get("sync-indicator").before(tab);
+    const panel = document.createElement("section");
+    panel.id = "staff-assistants";
+    panel.className = "panel";
+    panel.hidden = true;
+    panel.setAttribute("aria-labelledby", "assistant-heading");
+    panel.innerHTML = `
+      <div class="form-header">
+        <h2 id="assistant-heading">图书馆助管名册</h2>
+        <button class="button" type="button" id="assistant-add">登记助管</button>
+      </div>
+      <p class="subline">只有在岗且已公开的助管会出现在读者反馈页。演示请使用虚构账号。</p>
+      <p id="assistant-error" class="inline-error" role="alert" hidden></p>
+      <p id="assistant-saved" class="field-help" role="status"></p>
+      <div id="assistant-roster"></div>
+      <dialog class="service-dialog" id="assistant-editor" aria-labelledby="assistant-title">
+        <div class="dialog-head"><h2 id="assistant-title">登记助管</h2>
+          <button class="dismiss" type="button" aria-label="关闭">×</button>
+        </div>
+        <form id="assistant-form">
+          <div class="fields">
+            <div class="field"><label for="assistant-name">公开称呼</label>
+              <input id="assistant-name" required maxlength="40" placeholder="例如 小南"></div>
+            <div class="field"><label for="assistant-campus">负责馆区</label>
+              <select id="assistant-campus" required><option value="">请选择馆区</option></select></div>
+            <div class="field span"><label for="assistant-topic">负责区域或事项</label>
+              <input id="assistant-topic" required maxlength="120" placeholder="例如 三楼阅览室巡视"></div>
+            <div class="field"><label for="assistant-feishu">飞书号</label>
+              <input id="assistant-feishu" required maxlength="80" autocomplete="off"></div>
+            <div class="field"><label for="assistant-wechat">微信号（选填）</label>
+              <input id="assistant-wechat" maxlength="80" autocomplete="off"></div>
+            <label class="span"><input id="assistant-active" type="checkbox"> 当前在岗</label>
+            <label class="span"><input id="assistant-published" type="checkbox"> 已获同意，在岗时向读者公开以上信息</label>
+          </div>
+          <p id="assistant-warning" class="inline-error" role="alert" hidden></p>
+          <button type="submit" class="button">保存信息</button>
+        </form>
+      </dialog>`;
+    get("view-staff").append(panel);
+    for (const key of ["jinnan","balitai"]) get("assistant-campus").add(new Option(campuses[key].label, key));
+    get("assistant-add").addEventListener("click", () => edit(null));
+    get("assistant-editor").querySelector(".dismiss").onclick = () => get("assistant-editor").close();
+    get("assistant-editor").addEventListener("cancel", e => {
+      if (e.currentTarget.inert) e.preventDefault();
+    });
+    get("assistant-form").addEventListener("submit", save);
+    if (demo) {
+      rows = options.examples.map((person, i) => ({...person, id:i+1, active:true, published:true}));
+      render();
+    }
+  }
+
+  function edit(person) {
+    editing = person;
+    get("assistant-title").textContent = person ? "编辑助管信息" : "登记助管";
+    get("assistant-warning").hidden = true;
+    for (const key of ["name","topic","campus","feishu","wechat"]) {
+      get("assistant-"+key).value = person?.[key] || "";
+    }
+    get("assistant-active").checked = person?.active ?? true;
+    get("assistant-published").checked = person?.published ?? false;
+    get("assistant-editor").showModal();
+  }
+
+  async function save(event) {
+    event.preventDefault();
+    const dialog = get("assistant-editor");
+    const body = {};
+    for (const key of ["name","topic","campus","feishu","wechat"]) {
+      body[key] = get("assistant-"+key).value.trim();
+    }
+    body.active = get("assistant-active").checked;
+    body.published = get("assistant-published").checked;
+    dialog.inert = true;
+    try {
+      if (!body.name || !body.topic || !body.feishu || /\s/.test(body.feishu + body.wechat)) {
+        throw new Error("请填写称呼、负责事项和飞书号，账号中不能有空格。");
+      }
+      if (demo) {
+        if (rows.some(row => row !== editing && row.feishu.toLowerCase() === body.feishu.toLowerCase())) {
+          throw new Error("该飞书号已登记。");
+        }
+        if (editing) Object.assign(editing, body);
+        else rows.push({...body, id:rows.length+1});
+        render();
+      } else {
+        if (editing) body.version = editing.version;
+        await api("/staff/assistants" + (editing ? "/" + editing.id : ""), editing ? "PATCH" : "POST", body);
+        await refresh();
+      }
+      dialog.close();
+      get("assistant-saved").textContent = demo ? "已在本页更新，刷新后恢复示例。" : "助管资料已保存。";
+    } catch (error) {
+      get("assistant-warning").textContent = error.message;
+      get("assistant-warning").hidden = false;
+    } finally {
+      dialog.inert = false;
+    }
+  }
+
+  function render() {
+    const roster = get("assistant-roster");
+    roster.replaceChildren();
+    if (!rows.length) roster.textContent = "暂无助管，点击“登记助管”添加。";
+    for (const person of rows) {
+      const card = document.createElement("article");
+      card.className = "assistant-card";
+      card.innerHTML = `<div class="form-header"><strong></strong><span></span></div>
+        <p class="assignment"></p><div class="accounts"></div><button type="button" class="quiet-button">编辑</button>`;
+      card.querySelector("strong").textContent = person.name;
+      const state = card.querySelector("span");
+      state.textContent = !person.active ? "已离岗" : person.published ? "在岗 · 已公开" : "在岗 · 仅馆员可见";
+      state.classList.toggle("published", person.active && person.published);
+      card.querySelector(".assignment").textContent = (campuses[person.campus]?.label || "待选馆区") + " · " + person.topic;
+      card.querySelector("button").onclick = () => edit(person);
+      const accounts = card.querySelector(".accounts");
+      accounts.append(copyAccount("飞书号", person.feishu));
+      if (person.wechat) accounts.append(copyAccount("微信号", person.wechat));
+      roster.append(card);
+    }
+  }
+
+  async function refresh() {
+    if (demo) return;
+    const request = ++revision;
+    try {
+      const data = await api("/staff/assistants");
+      if (request !== revision) return;
+      get("assistant-error").hidden = true;
+      if (JSON.stringify(rows) === JSON.stringify(data) && get("assistant-roster").textContent) return;
+      rows = data;
+      render();
+    } catch {
+      if (request !== revision) return;
+      get("assistant-error").textContent = "名册暂时无法同步，请稍后重试。";
+      get("assistant-error").hidden = false;
+    }
+  }
+  window.assistantStaff = {init, refresh};
+})();
+
+</script>
   <script>
 (() => {
   "use strict";
@@ -3406,6 +3619,11 @@
     complaint: {
       label: "服务投诉", question: "方便说说您遇到的情况吗？",
       example: "可以写下事情经过，以及您希望得到怎样的回复。",
+      fields: [], department: campus => campus.readerServices
+    },
+    assistant: {
+      label: "联系图书馆助管", question: "需要馆员跟进？请在这里填写反馈",
+      example: "例如，今天的入馆引导活动在哪里集合？",
       fields: [], department: campus => campus.readerServices
     },
     purchase: { label: "资源荐购" }
@@ -3518,7 +3736,7 @@
   const phoneAccess = document.body.dataset.phoneAccess === "true";
   if (mysqlMode) {
     const [consultationTopic] = categories.consultation.fields;
-    consultationTopic.options.splice(-1, 0, "图书遗失与赔偿", "馆际互借与文献传递");
+    consultationTopic.options.splice(-1, 0, "图书遗失与赔偿", "馆际互借与文献传递", "图书馆助管");
     const [repairType] = categories.repair.fields;
     repairType.options.splice(-1, 0, "网络连接故障", "自助设备故障");
     categories.complaint.fields = [{
@@ -3631,6 +3849,7 @@
       if (mysqlMode) refreshStaff(undefined, { includeRules: true });
       else renderStaff();
     }
+    if (view === "entry") refreshContacts();
     if (view === "query" && shouldFocus) showQueryLookup();
     if (!shouldFocus) return;
     if (view === "entry") focusAt(get(views.entry.getAttribute("aria-labelledby")));
@@ -3641,6 +3860,14 @@
     for (const [key, [panel]] of Object.entries(entryPanels)) panel.hidden = key !== name;
     const heading = entryPanels[name][1];
     views.entry.dataset.panel = name;
+    if (name === "form" || name === "receipt") {
+      const contactPanel = get("assistant-contacts");
+      if (name === "receipt") get("receipt").append(contactPanel);
+      else if (selectedCategory === "assistant") entryForm.before(contactPanel);
+      else get("entry-save-error").before(contactPanel);
+      renderContacts();
+      refreshContacts();
+    }
     get("entry-heading").hidden = name !== "picker";
     const stage = ["picker", "form", "receipt"].indexOf(name);
     views.entry.querySelectorAll(".form-progress li").forEach((item, index) => {
@@ -3718,6 +3945,84 @@
     get("feedback-context").toggleAttribute("data-filled", Boolean(changed));
   }
 
+  const assistantExamples = [
+    { name: "小南", campus: "jinnan", topic: "三楼阅览室巡视", feishu: "demo_xiaonan", wechat: "demo_nk03" },
+    { name: "小开", campus: "balitai", topic: "一楼入馆引导", feishu: "demo_xiaokai", wechat: "" }
+  ];
+
+  function copyAccount(label, value) {
+    const row = element("div", "", "contact-account");
+    const account = element("span", value);
+    const button = element("button", "复制" + label, "quiet-button");
+    button.type = "button";
+    button.setAttribute("aria-live", "polite");
+    button.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(value);
+        button.textContent = "已复制";
+      } catch {
+        const selection = window.getSelection();
+        selection.selectAllChildren(account);
+        button.textContent = "请手动复制";
+      }
+      setTimeout(() => { button.textContent = "复制" + label; }, 2200);
+    });
+    row.append(account, button);
+    return row;
+  }
+
+  let contacts = [];
+  let contactsLoaded = false;
+  let contactsBusy = false;
+  let contactSnapshot = "";
+
+  function renderContacts(error = false) {
+    const campus = campusControl.value;
+    const matching = contacts.filter(person => !campus || person.campus === campus);
+    const snapshot = JSON.stringify([campus, matching, error, contactsLoaded]);
+    if (snapshot === contactSnapshot) return;
+    contactSnapshot = snapshot;
+    const list = get("contact-list");
+    list.replaceChildren();
+    const message = get("contact-hint");
+    if (error || !contactsLoaded || !matching.length) {
+      message.textContent = error ? "暂时无法读取名册，您仍可提交反馈。" :
+        !contactsLoaded ? "正在查询在岗助管…" :
+        campus === "online" ? "线上问题请直接提交反馈。" : "暂无可联系的在岗助管，您可以直接提交反馈。";
+      return;
+    }
+    message.textContent = (mysqlMode ? "" : "示例账号，仅供演示。") +
+      "复制账号后，在飞书或微信中搜索联系。聊天内容不会自动记入反馈。";
+    const more = element("details");
+    more.append(element("summary", "查看其余 " + (matching.length - 2) + " 位助管"));
+    for (const [index, person] of matching.entries()) {
+      const card = element("article", "", "contact-person");
+      card.append(element("strong", person.name + " · " + person.topic),
+        element("div", campuses[person.campus].label, "field-help"),
+        copyAccount("飞书号", person.feishu));
+      if (person.wechat) card.append(copyAccount("微信号", person.wechat));
+      (index < 2 ? list : more).append(card);
+    }
+    if (matching.length > 2) list.append(more);
+  }
+
+  async function refreshContacts() {
+    if (contactsBusy || document.hidden || views.entry.hidden ||
+        !["form","receipt"].includes(views.entry.dataset.panel)) return;
+    contactsBusy = true;
+    try {
+      contacts = mysqlMode ? await api("/assistants") : assistantExamples;
+      contactsLoaded = true;
+      renderContacts();
+    } catch {
+      contacts = [];
+      contactsLoaded = false;
+      renderContacts(true);
+    } finally {
+      contactsBusy = false;
+    }
+  }
+
   function setCategory(key) {
     selectedCategory = key;
     receiptId = "";
@@ -3728,6 +4033,7 @@
     const category = categories[key];
     get("form-category").textContent = category.label;
     const guidance = {
+      assistant: "现场问题可以直接联系助管。需要保留办理记录时，请提交下方表单。",
       consultation: "写明您正在使用的服务，以及想了解的问题。",
       suggestion: "可以说说目前遇到的困难，以及您希望怎样改进。",
       repair: "请说明故障现象。知道设备编号、楼层或座位时，可补充在具体位置。",
@@ -3819,7 +4125,8 @@
     let ticket;
     try {
       ticket = await registerTicket({
-        category, campus: campusControl.value, fields: readSubtype(),
+        category: category === "assistant" ? "consultation" : category,
+        campus: campusControl.value, fields: category === "assistant" ? { topic: "图书馆助管" } : readSubtype(),
         description, occurredAt: occurredAtControl.value, location: locationControl.value.trim()
       });
     } catch (error) {
@@ -4401,6 +4708,7 @@
   function showStaffPage(page) {
     const navAbove = views.staff.getBoundingClientRect().top < 0;
     staffPage = page;
+    if (page === "assistants") window.assistantStaff?.refresh();
     for (const [name, panel] of Object.entries(staffPages)) panel.hidden = name !== page;
     for (const button of staffPageButtons) {
       if (button.dataset.staffPage === page) button.setAttribute("aria-current", "page");
@@ -4757,6 +5065,7 @@
       renderStaffArrivals();
       staffListLoaded = true;
       setSyncState(true);
+      if (staffPage === "assistants") window.assistantStaff?.refresh();
       if (routing) {
         const selectedDepartment = liveDepartment.value;
         const selectedAssisting = assistingField.value;
@@ -4902,7 +5211,7 @@
     const channels = ["电话", "邮件", "QQ", "座谈会", "问卷", "现场服务台", "其他"];
     setOptions(get("intake-channel"), channels.map(name => [name, name]), "请选择来源");
     setOptions(get("intake-category"), Object.entries(categories)
-      .filter(([key]) => key !== "purchase").map(([key, category]) => [key, category.label]), "请选择类型");
+      .filter(([key]) => !["purchase", "assistant"].includes(key)).map(([key, category]) => [key, category.label]), "请选择类型");
     const intakeText = get("intake-text");
     const intakeTopic = get("intake-topic");
     function renderIntakeTopic() {
@@ -4999,6 +5308,11 @@
       get("intake-panel").querySelector(".subline").textContent = "每件事登记一条，登记后请把反馈编号和查询码一并告知读者。";
       views.staff.setAttribute("aria-labelledby", "page-heading");
       get("staff-page-nav").hidden = false;
+      if (window.assistantStaff) {
+        window.assistantStaff.init({ api, campuses, copyAccount, demo: staffDemo, examples: assistantExamples });
+        staffPages.assistants = get("staff-assistants");
+        staffPageButtons.push(document.querySelector('[data-staff-page="assistants"]'));
+      }
       showStaffPage("overview");
       window.staffWorkflow?.init({ categories, campuses, statuses, hasStaffDraft, renderStaffList, staffDemo });
       get("staff-heading").textContent = "反馈办理";
@@ -5009,7 +5323,7 @@
       get("staff-query").hidden = true;
       get("staff-save").textContent = "保存办理进展";
       const staffCategories = Object.entries(categories)
-        .filter(([key]) => key !== "purchase").map(([key, value]) => [key, value.label]);
+        .filter(([key]) => !["purchase", "assistant"].includes(key)).map(([key, value]) => [key, value.label]);
       setOptions(filterCategory, staffCategories, "全部事项");
       setOptions(staffRuleCategory, staffCategories, "全部事项");
       setOptions(filterDepartment, [["unassigned", "未分派"]], "所有部门");
@@ -5101,6 +5415,11 @@
     }
     for (const button of categoryButtons) {
       button.addEventListener("click", () => setCategory(button.dataset.category));
+    }
+    campusControl.addEventListener("change", () => renderContacts());
+    if (mysqlMode) {
+      window.setInterval(refreshContacts, 3000);
+      document.addEventListener("visibilitychange", refreshContacts);
     }
     get("change-category").addEventListener("click", returnToPicker);
     get("purchase-back").addEventListener("click", returnToPicker);
