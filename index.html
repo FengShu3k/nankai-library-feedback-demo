@@ -161,6 +161,74 @@
     .faq-choice { --accent: #386796; --wash: #eaf2fb; --shade: #adcdea; }
     .category-text { min-width: 0; max-width: 100%; }
     .faq-choice #faq-preview { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; overflow-wrap: anywhere; }
+    /* The contact directory is separate from the optional contacts on feedback forms. */
+    .directory-summary, body:has(#view-entry:not([hidden])[data-panel="assistant"]) .feedback-summary,
+    body[data-storage=memory]:has(#view-entry:not([hidden])[data-panel="assistant"]) .environment-note { display: none; }
+    body:has(#view-entry:not([hidden])[data-panel="assistant"]) .footer-row a { margin-left: auto; }
+    body:has(#view-entry:not([hidden])[data-panel="assistant"]) .directory-summary { display: block; }
+    #directory-heading { color: var(--deep); display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; }
+    body:not([data-storage=memory]) .sample-accounts { display: none; }
+    .sample-accounts { font-size: 13px; font-weight: 500; color: var(--plum); padding: 3px 8px; border-radius: 5px; background: #efe4ed; }
+    #assistant-back { gap: 5px; text-decoration: none; padding-inline: 4px; }
+    #assistant-back .ui-icon { transform: rotate(180deg); width: 18px; }
+    #assistant-back:hover { text-decoration: underline; }
+    #directory-status:empty { display: none; }
+    #directory-status { text-align: center; padding: 28px 8px; }
+    #assistant-directory { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 20px; margin-top: 18px; }
+    .directory-card { --campus: #76275e; --paper-tone: #f5e7ef; overflow-wrap: anywhere; background: white; border: 1px solid var(--line); border-radius: 15px; box-shadow: var(--shadow); }
+    .directory-card[data-campus="balitai"] { --campus: #544582; --paper-tone: #edeaf8; }
+    .directory-campus { display: flex; position: relative; align-items: center; gap: 8px; min-height: 66px; padding: 12px 32% 12px 22px; background: linear-gradient(100deg,#ffffffa6,transparent),var(--paper-tone); color: var(--campus); border-radius: 14px 14px 0 0; }
+    .directory-campus h3 { font-size: 17px; letter-spacing: .02em; }
+    .directory-art { width: 30%; max-width: 133px; position: absolute; right: 3%; bottom: 4px; opacity: .59; }
+    .directory-person { margin: 0 24px; padding: 19px 0 16px; display: flex; align-items: baseline; gap: 4px 14px; flex-wrap: wrap; border-bottom: 1px solid var(--line); }
+    .directory-person strong { font-size: 22px; line-height: 1.4; color: var(--deep); }
+    .directory-person span { color: var(--muted); }
+    .directory-channels { display: grid; gap: 8px; padding: 14px 24px 19px; }
+    .directory-channels .contact-account { display: grid; grid-template-columns: auto minmax(0,1fr) auto; gap: 14px; align-items: center; }
+    .channel-name, .copy-channel { display: inline-flex; align-items: center; justify-content: center; gap: 6px; font-size: 15px; }
+    .channel-name .ui-icon { color: #316cb8; width: 20px; height: 20px; }
+    .channel-name .wechat { color: #15825b; }
+    .directory-channels .copy-channel { min-height: 38px; min-width: 84px; padding: 6px 10px; border-radius: 8px; color: var(--plum); background: #fcf9fc; border: 1px solid #e7d8e4; }
+    .copy-channel .ui-icon { width: 16px; height: 16px; }
+    .copy-channel:is(:hover,:focus-visible) { background: var(--plum); border-color: var(--plum); color: #fff; }
+    .copy-channel.copied { background: #eaf7f2; color: #166346; border-color: #cae6d8; }
+    .directory-channels .copy-channel.manual { font-size: 13px; padding-inline: 4px; }
+    @media (max-width: 920px) {
+      #assistant-directory { gap: 14px; }
+      .directory-campus { padding-left: 16px; }
+      .directory-person { margin-inline: 16px; }
+      .directory-channels { padding-inline: 16px; }
+      .directory-channels .contact-account { gap: 9px; }
+    }
+    @media (max-width: 780px) {
+      #assistant-directory { grid-template-columns: minmax(0,1fr); margin-top: 12px; }
+      .directory-campus { min-height: 56px; }
+      .directory-art { max-width: 110px; }
+      .directory-person { padding-block: 13px; }
+      .directory-person strong { font-size: 20px; }
+      .directory-channels { gap: 6px; padding-block: 10px 14px; }
+      .directory-channels .contact-account { font-size: 15px; }
+      .directory-channels .copy-channel { min-height: 42px; }
+    }
+    @media (max-width: 385px) {
+      #directory-heading { gap: 6px; font-size: 19px; }
+      #assistant-panel .form-header { gap: 6px; }
+      .directory-campus { padding-left: 12px; gap: 4px; }
+      .directory-campus h3 { font-size: 15px; }
+      .directory-person { margin-inline: 12px; }
+      .directory-channels { padding-inline: 12px; }
+      .directory-channels .copy-channel { min-width: 66px; padding-inline: 5px; gap: 3px; }
+      .channel-name { gap: 4px; font-size: 14px; }
+      .directory-channels .contact-account { gap: 6px; font-size: 14px; }
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      #assistant-panel:not([hidden]) { animation: reveal .16s ease-out; }
+      .directory-card { transition: box-shadow .22s, border-color .22s; }
+      .directory-card:is(:hover,:focus-within) { border-color: #dbc9d9; box-shadow: 0 8px 24px #361e410e; }
+      .copy-channel { transition: transform .18s, color .18s, background .18s, border-color .18s; }
+      .copy-channel:active { transform: scale(.96); }
+      .copy-channel.copied .ui-icon { animation: confirm .23s; }
+    }
     #assistant-contacts { margin: 16px 0; padding: 16px 20px; background: var(--tint); border-radius: 10px; }
     #assistant-contacts h3 { color: var(--plum); font-size: 18px; margin: 0; }
     #contact-list { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,280px),1fr)); gap: 10px; }
@@ -370,7 +438,8 @@
 
     #view-entry:not([data-panel="picker"]), #view-query { max-width: 860px; margin-inline: auto; }
     #view-entry:not([data-panel="picker"]) .entry-heading-row { justify-content: center; }
-    #view-entry[data-panel="purchase"] .entry-heading-row { display: none; }
+    #view-entry[data-panel="assistant"] { max-width: 960px; }
+    #view-entry:is([data-panel="purchase"],[data-panel="assistant"]) .entry-heading-row { display: none; }
     .form-header { gap: 8px 14px; }
     #feedback-form .fields { row-gap: 20px; margin-block: 22px; }
     #feedback-context { align-self: end; min-width: 0; }
@@ -662,6 +731,10 @@
 </head>
 <body data-storage="memory">
   <svg class="symbol-set" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="ui-feishu" viewBox="0 0 24 24"><path d="m2.5 11 19-8-6.8 18-3.6-6.9L2.5 11Zm8.6 3.1L21.5 3"/></symbol>
+    <symbol id="ui-wechat" viewBox="0 0 24 24"><path d="M16.8 9C16 5.9 13 4 9.4 4 5.3 4 2 6.7 2 10c0 1.8.9 3.3 2.6 4.5L4 17l3-1.5 2 .4"/><path d="M22 14.4c0 1.5-.8 2.8-2.1 3.7l.5 2.2-2.7-1.2-1.8.3c-3.5 0-6.2-2.3-6.2-5s2.7-5 6.2-5S22 11.6 22 14.4Z"/><path d="M7 8.8h.1m4.3 0h.1m2.4 4.9h.1m3.6 0h.1"/></symbol>
+    <symbol id="ui-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12.5" height="13" rx="2.2"/><path d="M15.5 5V4.7A1.7 1.7 0 0 0 13.8 3H5A2 2 0 0 0 3 5v9a2 2 0 0 0 2 2"/></symbol>
+    <symbol id="ui-done" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
     <symbol id="ui-person" viewBox="0 0 24 24"><circle cx="12" cy="7" r="4"/><path d="M4 21v-2a8 6 0 0 1 16 0v2Z"/></symbol>
     <symbol id="ui-qr" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h3v3h-3zM21 14v3m-7 4h3m4-1v1"/></symbol>
     <symbol id="ui-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M9 9a3 3 0 1 1 4 2.83c-.8.4-1 1-1 1.92M12 17v.15"/></symbol>
@@ -700,7 +773,8 @@
       </nav>
       <div class="hero-title"><h1 id="page-heading">读者反馈</h1></div>
       <!-- reader-hero:start -->
-      <p class="hero-summary">提出问题或建议，凭回执查看馆员回复。</p>
+      <p class="hero-summary feedback-summary">提出问题或建议，凭回执查看馆员回复。</p>
+      <p class="hero-summary directory-summary">复制账号，在飞书或微信中联系助管。</p>
       <!-- reader-hero:end -->
       <!-- staff-hero:start -->
       <div class="hero-staff" hidden>
@@ -762,7 +836,7 @@
             <span class="category-text"><strong>常见问题</strong><small id="faq-preview">查找图书馆服务相关解答</small></span>
             <span class="category-arrow"><svg class="ui-icon" aria-hidden="true"><use href="#ui-arrow"/></svg></span>
           </button>
-          <button class="category" type="button" data-category="assistant" aria-controls="entry-form-panel">
+          <button class="category" type="button" data-category="assistant" aria-controls="assistant-panel">
             <svg class="topic-art" viewBox="0 0 88 76" aria-hidden="true">
               <path class="art-halo" d="M15 21C30-1 64 3 76 27S64 71 36 69 0 43 15 21Z"/>
               <g class="art-stroke">
@@ -841,6 +915,42 @@
           </button>
         </div>
       </div>
+      <section id="assistant-panel" aria-labelledby="directory-heading" hidden>
+        <div class="form-header">
+          <h2 id="directory-heading" tabindex="-1">联系图书馆助管<span class="sample-accounts">示例账号</span></h2>
+          <button type="button" class="quiet-button" id="assistant-back" aria-label="返回服务入口">
+            <svg class="ui-icon" aria-hidden="true"><use href="#ui-arrow"/></svg>返回
+          </button>
+        </div>
+        <p class="field-help" id="directory-status" role="status"></p>
+        <div id="assistant-directory"></div>
+        <template id="directory-card">
+          <article class="directory-card">
+            <header class="directory-campus">
+              <svg class="ui-icon" aria-hidden="true" viewBox="0 0 24 24">
+                <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="2.6"/>
+              </svg>
+              <h3></h3>
+              <svg class="directory-art" viewBox="0 0 142 64" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 60h132M22 55h104"/>
+                <g fill="white">
+                  <rect x="47" y="20" width="10" height="35" rx="1.8"/>
+                  <rect x="57" y="13" width="13" height="42" rx="2"/>
+                  <rect x="70" y="23" width="8" height="32" rx="1.5"/>
+                  <path d="m78 23 10-3 9 32-10 3Z"/>
+                  <path d="M104 40h20l-3 15h-14Z"/>
+                </g>
+                <path fill="currentColor" opacity=".22" stroke="none" d="M57 13h13v42H57ZM78 23l10-3 9 32-10 3ZM104 40h20l-3 15h-14Z"/>
+                <path d="M47 25h10m-10 24h10m1-30h11m-11 3h11m-11 26h11m-11 3h11m-5-23v9m15-9 10-3m-4 24 10-3M114 40V29q-1-9-6-13m6 19q2-7 8-10"/>
+                <path fill="currentColor" fill-opacity=".22" d="M113 28q-12-1-14-15 13 2 14 15Zm3 4q0-12 14-13-4 13-14 13Z"/>
+                <path d="m28 20 2 5 5 2-5 2-2 5-2-5-5-2 5-2ZM36 10v7m-3-3.5h6m-26 30h5m-2.5-2.5v5"/>
+              </svg>
+            </header>
+            <div class="directory-person"><strong></strong><span></span></div>
+            <div class="directory-channels"></div>
+          </article>
+        </template>
+      </section>
       <section class="panel entry-card" id="entry-form-panel" aria-labelledby="form-category" hidden>
         <div class="form-header">
           <h2 id="form-category" tabindex="-1"></h2>
@@ -1184,11 +1294,6 @@
       example: "可以写下事情经过，以及您希望得到怎样的回复。",
       fields: [], department: campus => campus.readerServices
     },
-    assistant: {
-      label: "联系图书馆助管", question: "需要馆员跟进？请在这里填写反馈",
-      example: "例如，今天的入馆引导活动在哪里集合？",
-      fields: [], department: campus => campus.readerServices
-    },
     purchase: { label: "资源荐购" }
   };
 
@@ -1334,6 +1439,7 @@
     picker: [get("category-picker"), get("entry-heading")],
     form: [get("entry-form-panel"), get("form-category")],
     receipt: [get("receipt"), get("receipt-heading")],
+    assistant: [get("assistant-panel"), get("directory-heading")],
     purchase: [get("purchase-panel"), get("purchase-heading")]
   };
   const entryDrafts = new Map();
@@ -1428,11 +1534,9 @@
     const heading = entryPanels[name][1];
     views.entry.dataset.panel = name;
     if (name === "form") faq.suggest();
-    if (name === "form" || name === "receipt") {
-      const contactPanel = get("assistant-contacts");
-      if (name === "receipt") get("receipt").append(contactPanel);
-      else if (selectedCategory === "assistant") entryForm.before(contactPanel);
-      else get("entry-save-error").before(contactPanel);
+    if (name === "form") get("entry-save-error").before(get("assistant-contacts"));
+    if (name === "receipt") get("receipt").append(get("assistant-contacts"));
+    if (name === "assistant" || name === "form" || name === "receipt") {
       renderContacts();
       refreshContacts();
     }
@@ -1518,25 +1622,66 @@
     { name: "小开", campus: "balitai", topic: "一楼入馆引导", feishu: "demo_xiaokai", wechat: "" }
   ];
 
-  function copyAccount(label, value) {
+  function channelIcon(name) {
+    const ns = "http://www.w3.org/2000/svg";
+    const icon = document.createElementNS(ns, "svg");
+    const use = document.createElementNS(ns, "use");
+    icon.setAttribute("class", "ui-icon " + name);
+    icon.setAttribute("aria-hidden", "true");
+    use.setAttribute("href", "#ui-" + name);
+    icon.append(use);
+    return icon;
+  }
+
+  function copyAccount(label, value, personName = "") {
     const row = element("div", "", "contact-account");
     const account = element("span", value);
-    const button = element("button", "复制" + label, "quiet-button");
+    const button = element("button", "", personName ? "copy-channel" : "quiet-button");
     button.type = "button";
     button.setAttribute("aria-live", "polite");
+    if (personName) {
+      const channel = element("div", label, "channel-name");
+      channel.prepend(channelIcon(label === "飞书号" ? "feishu" : "wechat"));
+      row.append(channel);
+    }
+    function showState(state) {
+      const copied = state === "copied";
+      const manual = state === "manual";
+      const text = copied ? "已复制" : manual ? "请手动复制" : personName ? "复制" : "复制" + label;
+      button.textContent = text;
+      if (!personName) return;
+      button.setAttribute("aria-label", text + personName + "的" + label);
+      button.classList.toggle("copied", copied);
+      button.classList.toggle("manual", manual);
+      if (!manual) button.prepend(channelIcon(copied ? "done" : "copy"));
+    }
+    showState();
+    let reset;
     button.addEventListener("click", async () => {
+      clearTimeout(reset);
       try {
         await navigator.clipboard.writeText(value);
-        button.textContent = "已复制";
+        showState("copied");
       } catch {
-        const selection = window.getSelection();
-        selection.selectAllChildren(account);
-        button.textContent = "请手动复制";
+        window.getSelection()?.selectAllChildren(account);
+        showState("manual");
       }
-      setTimeout(() => { button.textContent = "复制" + label; }, 2200);
+      reset = setTimeout(showState, 2200);
     });
     row.append(account, button);
     return row;
+  }
+
+  function directoryCard(person) {
+    const card = get("directory-card").content.firstElementChild.cloneNode(true);
+    card.dataset.campus = person.campus;
+    card.querySelector("h3").textContent = campuses[person.campus]?.label || person.campus;
+    card.querySelector(".directory-person strong").textContent = person.name;
+    card.querySelector(".directory-person span").textContent = person.topic;
+    const channels = card.querySelector(".directory-channels");
+    channels.append(copyAccount("飞书号", person.feishu, person.name));
+    if (person.wechat) channels.append(copyAccount("微信号", person.wechat, person.name));
+    return card;
   }
 
   let contacts = [];
@@ -1545,13 +1690,22 @@
   let contactSnapshot = "";
 
   function renderContacts(error = false) {
-    const campus = campusControl.value;
-    const direct = selectedCategory === "assistant";
-    get("assistant-contacts").hidden = !direct && (!campus || campus === "online");
-    const matching = contacts.filter(person => !campus || person.campus === campus);
-    const snapshot = JSON.stringify([direct, views.entry.dataset.panel, campus, matching, error, contactsLoaded]);
+    const panel = views.entry.dataset.panel;
+    const directory = panel === "assistant";
+    if (!directory && panel !== "form" && panel !== "receipt") return;
+    // A previous form's campus must never filter the standalone directory.
+    const campus = directory ? "" : campusControl.value;
+    const matching = directory ? contacts : contacts.filter(person => person.campus === campus);
+    const snapshot = JSON.stringify([panel, campus, matching, error, contactsLoaded]);
     if (snapshot === contactSnapshot) return;
     contactSnapshot = snapshot;
+    if (directory) {
+      get("directory-status").textContent = error ? "暂时无法读取助管名册，正在重试。" :
+        !contactsLoaded ? "正在查询在岗助管…" : !matching.length ? "目前暂无在岗助管。" : "";
+      get("assistant-directory").replaceChildren(...matching.map(directoryCard));
+      return;
+    }
+    get("assistant-contacts").hidden = !campus || campus === "online";
     get("contact-heading").textContent = campus && matching.length ? campuses[campus].label + " · 在岗助管" : "在岗图书馆助管";
     const list = get("contact-list");
     list.replaceChildren();
@@ -1564,7 +1718,7 @@
     }
     message.textContent = (mysqlMode ? "" : "示例账号，仅供演示。") +
       "复制账号，在飞书或微信中联系。";
-    const limit = direct ? 2 : 1;
+    const limit = 1;
     const more = element("details");
     if (matching.length > limit) more.append(element("summary", "查看其余 " + (matching.length - limit) + " 位助管"));
     for (const [index, person] of matching.entries()) {
@@ -1580,7 +1734,7 @@
 
   async function refreshContacts() {
     if (contactsBusy || document.hidden || views.entry.hidden ||
-        !["form","receipt"].includes(views.entry.dataset.panel)) return;
+        !["assistant","form","receipt"].includes(views.entry.dataset.panel)) return;
     contactsBusy = true;
     try {
       contacts = mysqlMode ? await api("/assistants") : assistantExamples;
@@ -1598,14 +1752,13 @@
   function setCategory(key) {
     selectedCategory = key;
     receiptId = "";
-    if (key === "purchase") {
-      showEntryPanel("purchase");
+    if (key === "assistant" || key === "purchase") {
+      showEntryPanel(key);
       return;
     }
     const category = categories[key];
     get("form-category").textContent = category.label;
     const guidance = {
-      assistant: "现场问题可以直接联系助管。需要保留办理记录时，请提交下方表单。",
       consultation: "写明您正在使用的服务，以及想了解的问题。",
       suggestion: "可以说说目前遇到的困难，以及您希望怎样改进。",
       repair: "请说明故障现象。知道设备编号、楼层或座位时，可补充在具体位置。",
@@ -1697,8 +1850,7 @@
     let ticket;
     try {
       ticket = await registerTicket({
-        category: category === "assistant" ? "consultation" : category,
-        campus: campusControl.value, fields: category === "assistant" ? { topic: "图书馆助管" } : readSubtype(),
+        category, campus: campusControl.value, fields: readSubtype(),
         description, occurredAt: occurredAtControl.value, location: locationControl.value.trim()
       });
     } catch (error) {
@@ -2784,7 +2936,7 @@
     const channels = ["电话", "邮件", "QQ", "座谈会", "问卷", "现场服务台", "其他"];
     setOptions(get("intake-channel"), channels.map(name => [name, name]), "请选择来源");
     setOptions(get("intake-category"), Object.entries(categories)
-      .filter(([key]) => !["purchase", "assistant"].includes(key)).map(([key, category]) => [key, category.label]), "请选择类型");
+      .filter(([key]) => key !== "purchase").map(([key, category]) => [key, category.label]), "请选择类型");
     const intakeText = get("intake-text");
     const intakeTopic = get("intake-topic");
     function renderIntakeTopic() {
@@ -2896,7 +3048,7 @@
       get("staff-query").hidden = true;
       get("staff-save").textContent = "保存办理进展";
       const staffCategories = Object.entries(categories)
-        .filter(([key]) => !["purchase", "assistant"].includes(key)).map(([key, value]) => [key, value.label]);
+        .filter(([key]) => key !== "purchase").map(([key, value]) => [key, value.label]);
       setOptions(filterCategory, staffCategories, "全部事项");
       setOptions(staffRuleCategory, staffCategories, "全部事项");
       setOptions(filterDepartment, [["unassigned", "未分派"]], "所有部门");
@@ -2996,6 +3148,7 @@
     }
     get("change-category").addEventListener("click", returnToPicker);
     get("purchase-back").addEventListener("click", returnToPicker);
+    get("assistant-back").addEventListener("click", returnToPicker);
     entryForm.addEventListener("submit", submitFeedback);
     descriptionControl.addEventListener("input", updateWordCount);
     get("feedback-context").addEventListener("input", updateContextSummary);
@@ -3119,7 +3272,7 @@
         "id": 2,
         "category": "空间设施",
         "question": "阅览室里有人大声说话，可以联系谁？",
-        "answer": "点“联系图书馆助管”，选择馆区后查看负责该区域的在岗助管。复制飞书号或微信号联系对方，说明楼层和位置。需要馆员跟进时，可以提交服务投诉。",
+        "answer": "打开“联系图书馆助管”，按馆区和负责区域找到在岗助管。复制飞书号或微信号联系对方，说明楼层和位置。需要馆员跟进时，可以提交服务投诉。",
         "keywords": "噪音 吵闹 太吵 说话 大声交谈 安静 巡视 助管 微信 飞书",
         "published": true,
         "version": 1
@@ -3173,7 +3326,7 @@
         "id": 8,
         "category": "反馈办理",
         "question": "直接联系助管后，还需要填写反馈吗？",
-        "answer": "如果现场问题已经解决，可以直接结束沟通。需要馆员继续办理或保留记录时，请另行提交反馈。飞书或微信聊天内容不会自动写入系统。",
+        "answer": "联系助管无需填表。请复制账号，在飞书或微信中搜索并联系对方。聊天内容不会写入反馈系统。如需馆员跟进，可在首页另选相应的反馈类型。",
         "keywords": "助管 联系 馆员 反馈记录 飞书 微信",
         "published": true,
         "version": 1
