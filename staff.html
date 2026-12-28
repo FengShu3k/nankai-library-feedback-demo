@@ -136,12 +136,12 @@
     .form-progress [aria-current] { font-weight: 700; }
     .form-progress [aria-current] span { color: white; background: var(--plum); border-color: transparent; box-shadow: 0 0 0 4px #ecdfeb; }
     .form-progress [data-done] span { background: #f5e8f2; color: var(--plum); border-color: #e8c8e0; }
-    .categories { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 20px; }
-    .category { --accent: #832e78; --wash: #f6eaf5; --shade: #e3bada; position: relative; display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-start; min-width: 0; gap: 18px; padding: 25px 23px 27px; border: 1px solid #e7e2ea; background: white; box-shadow: var(--shadow); color: var(--ink); text-align: left; border-radius: 15px; }
+    .categories { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 20px; }
+    .category { --accent: #832e78; --wash: #f6eaf5; --shade: #e3bada; position: relative; display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-start; min-width: 0; gap: 10px; padding: 18px 23px 20px; border: 1px solid #e7e2ea; background: white; box-shadow: var(--shadow); color: var(--ink); text-align: left; border-radius: 15px; }
     .category[data-category=suggestion] { --accent: #aa6321; --wash: #fdf1dc; --shade: #fad090; }
     .category[data-category=repair] { --accent: #226e73; --wash: #e3f3f1; --shade: #96d7cf; }
     .category[data-category=complaint] { --accent: #545498; --wash: #ececfa; --shade: #c2c6ee; }
-    .category-arrow { position: absolute; top: 25px; right: 22px; border: 1px solid var(--line); border-radius: 50%; width: 32px; height: 32px; display: grid; place-items: center; color: #7b6f80; }
+    .category-arrow { position: absolute; top: 20px; right: 22px; border: 1px solid var(--line); border-radius: 50%; width: 32px; height: 32px; display: grid; place-items: center; color: #7b6f80; }
     .category-arrow .ui-icon { width: 18px; }
     .category-text strong, .category-text small { display: block; }
     .category-text strong { font-size: 21px; letter-spacing: .018em; color: #322637; }
@@ -158,10 +158,10 @@
     .category.has-draft .category-text strong::after { content: "草稿"; margin-left: .65em; border-radius: 5px; padding: 3px 7px; vertical-align: .22em; font-size: 12px; color: var(--accent); background: var(--wash); }
     .purchase-choice { --accent: #81512b; --shade: #d8b995; grid-column: 1/-1; display: flex; flex-direction: row; align-items: center; gap: 22px; background: linear-gradient(110deg,#fcf4e8,#fffaf4); border-color: #eadfcf; padding: 11px 26px; min-height: 96px; }
     .purchase-choice .category-text strong { color: #533827; font-size: 19px; }
-    .assistant-choice { background: #faf6fb; border-color: #e4d7e3; min-height: 78px; }
-    .assistant-choice .category-text strong, .assistant-choice .purchase-go { color: var(--plum); }
-    .assistant-choice .ui-icon { flex: none; }
-    .assistant-choice > .ui-icon { width: 34px; height: 34px; color: var(--plum); }
+    .category[data-category=assistant] { --accent: #9c4863; --wash: #fcebf0; --shade: #eeb9c7; }
+    .faq-choice { --accent: #386796; --wash: #eaf2fb; --shade: #adcdea; }
+    .category-text { min-width: 0; max-width: 100%; }
+    .faq-choice #faq-preview { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; overflow-wrap: anywhere; }
     #assistant-contacts { margin: 16px 0; padding: 16px 20px; background: var(--tint); border-radius: 10px; }
     #assistant-contacts h3 { color: var(--plum); font-size: 18px; margin: 0; }
     #contact-list { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,280px),1fr)); gap: 10px; }
@@ -468,6 +468,8 @@
       .category { transition: transform .24s, border-color .22s, box-shadow .24s; }
       .category:is(:hover,:focus-visible) { transform: translateY(-3px); }
       .category:is(:hover,:focus-visible) :is(.topic-art,.book-art) { transform: rotate(-4deg) scale(1.06); }
+      .category:active { transform: translateY(0) scale(.985); transition-duration: .1s; }
+      .category-text strong { transition: color .22s; }
       .category:is(:hover,:focus-visible) .purchase-go { transform: translateX(4px); }
       .service-dialog[open] { animation: reveal .18s ease-out; }
       .query-ticket .result-reply { animation: reveal .24s ease-out; }
@@ -481,16 +483,16 @@
     }
     @media (max-width: 1100px) {
       .categories { gap: 14px; }
-      .category { padding: 20px 18px; gap: 14px; }
+      .category { padding: 16px 18px; gap: 9px; }
       .category-arrow { top: 20px; right: 18px; }
       .purchase-choice { padding: 10px 20px; }
       .hero::after { background: linear-gradient(90deg,#570d44 12%,#5a1048e8 30%,#61104d73 53%,transparent 75%); }
     }
     @media (max-width: 920px) {
       .categories { grid-template-columns: repeat(2,minmax(0,1fr)); }
-      .category:not(.purchase-choice) { display: grid; grid-template-columns: auto minmax(0,1fr); gap: 15px; align-items: center; padding: 21px 18px; }
+      .category:not(.purchase-choice) { display: grid; grid-template-columns: auto minmax(0,1fr) auto; gap: 10px; align-items: center; padding: 19px 14px; }
       .topic-art { width: 68px; height: 62px; }
-      .category-arrow { width: 25px; height: 25px; top: 24px; right: 15px; border: none; }
+      .category-arrow { position: static; width: 24px; height: 24px; border: none; color: var(--accent); }
       .category-text strong { font-size: 19px; }
       .category-text small { font-size: 15px; }
       .book-art { width: 72px; }
@@ -524,7 +526,6 @@
       .staff-page-nav .nav-button { gap: 6px; }
       .topic-art { width: 55px; height: 52px; }
       .category:not(.purchase-choice) { gap: 11px; padding: 15px 14px; }
-      .category-arrow { top: 16px; right: 12px; }
       #view-query .query-code-required .query-fields { grid-template-columns: minmax(0,1fr) auto; }
       #view-query .query-code-required .field:first-child { grid-column: 1/-1; }
     }
@@ -548,8 +549,7 @@
       .staff-page-nav .nav-button { display: flex; flex-direction: column; gap: 3px; font-size: 14px; min-height: 63px; }
       .nav-button.staff-nav { font-size: 13px; }
       .categories { grid-template-columns: 1fr; gap: 11px; }
-      .category:not(.purchase-choice) { grid-template-columns: auto minmax(0,1fr) auto; gap: 13px; padding: 14px 13px; min-height: 88px; }
-      .category-arrow { position: static; color: var(--accent); }
+      .category:not(.purchase-choice) { gap: 13px; padding: 14px 13px; min-height: 88px; }
       .category-text strong, .purchase-choice .category-text strong { font-size: 18px; }
       .category-text small, .purchase-choice .category-text small { font-size: 14px; margin-top: 1px; line-height: 1.55; }
       .purchase-choice { padding: 13px; gap: 13px; min-height: 86px; }
@@ -588,14 +588,6 @@
       .category:not(.purchase-choice) { gap: 9px; }
       .form-progress li:not(:first-child)::before { width: 6px; }
     }
-    .faq-strip { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 24px; margin: 0 0 21px;
-      padding: 12px 20px; background: #fff; border: 1px solid var(--line); border-left: 4px solid var(--plum); border-radius: 10px; }
-    .faq-strip strong { color: var(--plum); }
-    .faq-strip button { color: var(--ink); font-size: 16px; padding: 5px 0; text-align: left; border: none; background: transparent; }
-    .faq-strip button:hover { color: var(--plum); text-decoration: underline; }
-    #faq-all { margin-left: auto; font-weight: 600; color: var(--plum); }
-    #faq-picks { display: flex; flex-wrap: wrap; gap: 4px 26px; min-width: 0; flex: 1; }
-    #faq-picks button { max-width: 100%; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
     #view-faq { max-width: 940px; margin: 0 auto; }
     .directory-tools { display: flex; gap: 12px; margin: 20px 0 12px; }
     .directory-tools input { flex: 1; min-width: 0; }
@@ -629,9 +621,6 @@
     .directory-item[open] { padding-bottom: 10px; }
     #faq-list, #assistant-roster { margin-top: 12px; border-top: 1px solid var(--line); }
     #faq-list:empty, #assistant-roster:empty { border: 0; }
-    .faq-strip .quiet-button { text-decoration: none; }
-    .faq-strip .quiet-button:hover { text-decoration: underline; }
-    .faq-strip .quiet-button:before { content: "›"; margin-right: 8px; color: var(--plum); font-weight: bold; }
     #faq-suggestions strong { color: var(--plum); font-size: 15px; }
     #faq-suggestions .directory-item { padding: 0; }
     #faq-suggestions summary { font-weight: 500; }
@@ -652,13 +641,9 @@
       .directory-row .action-row { padding: 0 0 3px; }
       .directory-row details { width: 100%; }
       .directory-row .directory-item summary { padding-block: 7px; }
-      #faq-picks button:nth-child(n+2) { display: none; }
-      #faq-picks button { font-size: 15px; }
     }
     #faq-notice { margin-top: 12px; color: var(--plum); }
     @media (max-width: 780px) {
-      #faq-picks { order: 3; flex-basis: 100%; display: grid; gap: 4px; grid-template-columns: minmax(0,1fr); }
-      .faq-strip { gap: 2px; padding: 9px 14px; }
       .directory-row { flex-direction: column; align-items: stretch; gap: 2px; }
       .directory-item summary { gap: 8px; }
       .directory-tools { flex-wrap: wrap; gap: 8px; }
@@ -3953,7 +3938,7 @@
 
   function focusAt(node) {
     if (!node) return;
-    if (!node.matches("button,input,select,textarea,a")) node.tabIndex = -1;
+    if (!node.matches("button,input,select,textarea,a,summary")) node.tabIndex = -1;
     node.focus();
   }
 
@@ -3995,7 +3980,6 @@
     for (const [key, [panel]] of Object.entries(entryPanels)) panel.hidden = key !== name;
     const heading = entryPanels[name][1];
     views.entry.dataset.panel = name;
-    get("faq-strip").hidden = name !== "picker" || !faq.hasQuestions();
     if (name === "form") faq.suggest();
     if (name === "form" || name === "receipt") {
       const contactPanel = get("assistant-contacts");
@@ -5880,11 +5864,12 @@
     function openLibrary(item) {
       resetFilters();
       showView("faq");
+      revealReaderTask();
       if (!item) return;
       const detail = [...list.children].find(node => node.dataset.faqId === String(item.id));
       if (detail) {
         detail.open = true;
-        focusAt(detail.firstElementChild);
+        detail.firstElementChild.focus({ preventScroll: true });
       }
     }
 
@@ -5902,8 +5887,7 @@
         const names = new Set(["资源使用", "借阅服务", "空间设施", "反馈办理", ...categories]);
         get("faq-categories").replaceChildren(...[...names].map(name => new Option(name, name)));
       } else {
-        get("faq-picks").replaceChildren(...items.slice(0, 2).map(item => action(item.question, () => openLibrary(item))));
-        get("faq-strip").hidden = !items.length || views.entry.dataset.panel !== "picker";
+        get("faq-preview").textContent = items[0]?.question || "查找图书馆服务相关解答";
         suggest();
       }
     }
@@ -6018,7 +6002,7 @@
       };
     } else {
       get("faq-return").onclick = () => showView("entry");
-      get("faq-all").onclick = () => openLibrary();
+      get("faq-all").onclick = () => openLibrary(items[0]);
       descriptionControl.addEventListener("input", suggest);
     }
     const visible = () => !document.hidden && (staff ? !page.hidden : !page.hidden || !views.entry.hidden);
@@ -6028,7 +6012,7 @@
     });
     document.addEventListener("visibilitychange", () => { if (visible()) refresh(); });
     refresh();
-    return { refresh, suggest, renderList, hasQuestions: () => items.length > 0 };
+    return { refresh, suggest, renderList };
   }
   const faq = initializeFaq();
   if (views.staff && mysqlMode) initializeStaff();
