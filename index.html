@@ -587,10 +587,97 @@
       .category:not(.purchase-choice) { gap: 9px; }
       .form-progress li:not(:first-child)::before { width: 6px; }
     }
+    .faq-strip { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 24px; margin: 0 0 21px;
+      padding: 12px 20px; background: #fff; border: 1px solid var(--line); border-left: 4px solid var(--plum); border-radius: 10px; }
+    .faq-strip strong { color: var(--plum); }
+    .faq-strip button { color: var(--ink); font-size: 16px; padding: 5px 0; text-align: left; border: none; background: transparent; }
+    .faq-strip button:hover { color: var(--plum); text-decoration: underline; }
+    #faq-all { margin-left: auto; font-weight: 600; color: var(--plum); }
+    #faq-picks { display: flex; flex-wrap: wrap; gap: 4px 26px; min-width: 0; flex: 1; }
+    #faq-picks button { max-width: 100%; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+    #view-faq { max-width: 940px; margin: 0 auto; }
+    .directory-tools { display: flex; gap: 12px; margin: 20px 0 12px; }
+    .directory-tools input { flex: 1; min-width: 0; }
+    .directory-tools select { width: auto; max-width: 36%; }
+    .directory-item { margin: 0; border-bottom: 1px solid var(--line); padding: 4px 0; overflow-wrap: anywhere; }
+    .directory-item summary { list-style: none; display: flex; gap: 14px; align-items: center; color: var(--ink); padding: 13px 0; }
+    .directory-item summary::-webkit-details-marker { display: none; }
+    .directory-item summary::after { content: "+"; margin-left: auto; color: var(--plum); font-size: 21px; line-height: 1; }
+    .directory-item[open] summary::after { content: "−"; }
+    .directory-item[open] summary, .directory-item summary:hover { color: var(--plum); }
+    .faq-answer { max-width: 68em; white-space: pre-wrap; line-height: 1.8; margin: 0 0 14px; }
+    .directory-meta { color: var(--muted); font-weight: 400; font-size: 14px; }
+    .directory-item summary .directory-meta { min-width: 60px; color: var(--plum); }
+    #faq-suggestions { padding: 10px 16px; background: var(--tint); border-radius: 9px; }
+    #faq-suggestions .directory-item:last-child { border-bottom: 0; }
+    #faq-suggestions summary { font-size: 16px; padding: 7px 0; }
+    #faq-editor { width: min(650px,calc(100% - 24px)); }
+    #faq-editor .field { margin-top: 14px; }
+    #faq-editor textarea { min-height: 140px; }
+    #faq-editor .action-row, #faq-return { margin-top: 18px; }
+    .directory-row { display: flex; gap: 20px; align-items: center; padding-block: 5px; border-bottom: 1px solid var(--line); }
+    .directory-row details { flex: 1; min-width: 0; border: 0; }
+    .directory-row .action-row { margin: 0; gap: 14px; }
+    .directory-row .action-row { align-self: flex-start; padding-top: 9px; }
+    .directory-item summary span { min-width: 0; }
+    .directory-row .quiet-button { min-height: 36px; }
+    .directory-live { color: #175841; font-size: 14px; font-weight: 600; }
+    .directory-row .action-row > span::before { content: ""; display: inline-block; width: 7px; height: 7px; background: currentColor; border-radius: 100%; margin: 0 6px 2px 0; }
+    .directory-row .action-row > span { min-width: 62px; }
+    .directory-row .action-row { flex-wrap: nowrap; }
+    .directory-item[open] { padding-bottom: 10px; }
+    #faq-list, #assistant-roster { margin-top: 12px; border-top: 1px solid var(--line); }
+    #faq-list:empty, #assistant-roster:empty { border: 0; }
+    .faq-strip .quiet-button { text-decoration: none; }
+    .faq-strip .quiet-button:hover { text-decoration: underline; }
+    .faq-strip .quiet-button:before { content: "›"; margin-right: 8px; color: var(--plum); font-weight: bold; }
+    #faq-suggestions strong { color: var(--plum); font-size: 15px; }
+    #faq-suggestions .directory-item { padding: 0; }
+    #faq-suggestions summary { font-weight: 500; }
+    #assistant-contacts .contact-account { gap: 5px; }
+    .contact-account span { font-family: var(--number); }
+    #contact-list .contact-person { min-width: 0; }
+    #feedback-form #assistant-contacts { background: none; padding: 0; }
+    #feedback-form #contact-heading { font-size: 16px; color: var(--ink); }
+    #feedback-form #contact-list { display: block; margin-top: 6px; }
+    #feedback-form .contact-person { border: 1px solid var(--line); padding: 9px 14px; margin-bottom: 6px; }
+    #feedback-form .contact-person strong { font-weight: 500; margin-right: auto; }
+    #feedback-form #contact-hint { font-size: 14px; }
+    @media (min-width: 780px) {
+      #feedback-form .contact-person { display: flex; align-items: center; gap: 8px 16px; flex-wrap: wrap; }
+      #feedback-form .contact-account { font-size: 15px; }
+    }
+    @media(max-width:780px) {
+      .directory-row .action-row { padding: 0 0 3px; }
+      .directory-row details { width: 100%; }
+      .directory-row .directory-item summary { padding-block: 7px; }
+      #faq-picks button:nth-child(n+2) { display: none; }
+      #faq-picks button { font-size: 15px; }
+    }
+    #faq-notice { margin-top: 12px; color: var(--plum); }
+    @media (max-width: 780px) {
+      #faq-picks { order: 3; flex-basis: 100%; display: grid; gap: 4px; grid-template-columns: minmax(0,1fr); }
+      .faq-strip { gap: 2px; padding: 9px 14px; }
+      .directory-row { flex-direction: column; align-items: stretch; gap: 2px; }
+      .directory-item summary { gap: 8px; }
+      .directory-tools { flex-wrap: wrap; gap: 8px; }
+      .directory-tools input { flex-basis: 100%; }
+      .directory-tools select { max-width: 100%; flex: 1; min-width: 0; }
+      #staff-page-nav:has([data-staff-page="faq"]) { display: grid !important; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 0 6px; }
+      #staff-page-nav:has([data-staff-page="faq"]) .nav-button { flex-direction: row; padding: 4px 0; min-height: 42px; font-size: 14px; }
+      #staff-page-nav:has([data-staff-page="faq"]) .sync-state { display: none; }
+      .nav-row { justify-content: space-between; gap: 4px; }
+      .nav-row .nav-button { font-size: 15px; }
+    }
+    @media (max-width: 385px) {
+      .nav-row .nav-button { gap: 4px; font-size: 14px; }
+      #staff-page-nav:has([data-staff-page="faq"]) .nav-button { font-size: 13px; }
+    }
   </style>
 </head>
 <body data-storage="memory">
   <svg class="symbol-set" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="ui-person" viewBox="0 0 24 24"><circle cx="12" cy="7" r="4"/><path d="M4 21v-2a8 6 0 0 1 16 0v2Z"/></symbol>
     <symbol id="ui-qr" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h3v3h-3zM21 14v3m-7 4h3m4-1v1"/></symbol>
     <symbol id="ui-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M9 9a3 3 0 1 1 4 2.83c-.8.4-1 1-1 1.92M12 17v.15"/></symbol>
     <symbol id="ui-edit" viewBox="0 0 24 24"><path d="M12 4H5a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h13a2 2 0 0 0 2-2v-7M18 3l3 3L11 16l-4 1 1-4zM16 5l3 3"/></symbol>
@@ -642,6 +729,7 @@
     <div class="wrap nav-row">
       <button type="button" class="nav-button" data-view="entry" aria-controls="view-entry" aria-current="page"><svg class="ui-icon" aria-hidden="true"><use href="#ui-edit"/></svg>我要反馈</button>
       <button type="button" class="nav-button" data-view="query" aria-controls="view-query"><svg class="ui-icon" aria-hidden="true"><use href="#ui-search"/></svg>查进度</button>
+      <button type="button" class="nav-button" data-view="faq" aria-controls="view-faq"><svg class="ui-icon" aria-hidden="true"><use href="#ui-help"/></svg>常见问题</button>
     </div>
   </nav>
   <!-- reader-nav:end -->
@@ -650,6 +738,10 @@
 
     <!-- reader-content:start -->
     <section class="view" id="view-entry" aria-labelledby="entry-heading">
+      <div class="faq-strip" id="faq-strip" hidden>
+        <strong>常见问题</strong><div id="faq-picks"></div>
+        <button type="button" id="faq-all">全部问答 ›</button>
+      </div>
       <div class="entry-heading-row">
         <h2 id="entry-heading" tabindex="-1">您想反馈哪类问题？</h2>
         <ol class="form-progress" aria-label="反馈步骤">
@@ -716,7 +808,7 @@
             <span class="category-arrow"><svg class="ui-icon" aria-hidden="true"><use href="#ui-arrow"/></svg></span>
           </button>
           <button class="category purchase-choice assistant-choice" type="button" data-category="assistant" aria-controls="entry-form-panel">
-            <svg class="ui-icon" aria-hidden="true"><use href="#ui-list"/></svg>
+            <svg class="ui-icon" aria-hidden="true"><use href="#ui-person"/></svg>
             <span class="category-text"><strong>联系图书馆助管</strong><small>查看在岗助管的负责区域，复制飞书号或微信号</small></span>
             <span class="purchase-go">查看联系方式<svg class="ui-icon" aria-hidden="true"><use href="#ui-arrow"/></svg></span>
           </button>
@@ -757,6 +849,7 @@
               <textarea id="description" name="description" required maxlength="500"></textarea>
               <p class="field-error" id="description-error" hidden></p>
             </div>
+            <div id="faq-suggestions" class="span" hidden></div>
             <div id="dynamic-fields" class="dynamic-fields"></div>
             <div class="field campus-field">
               <label for="campus">涉及馆区</label>
@@ -851,6 +944,7 @@
       </section>
     </section>
 
+    <section class="view panel" id="view-faq" aria-labelledby="faq-heading" hidden></section>
     <!-- reader-content:end -->
     <!-- staff-content:start -->
     <section class="view" id="view-staff" aria-labelledby="staff-heading" hidden>
@@ -859,9 +953,32 @@
         <button class="nav-button" data-staff-page="handling" aria-controls="staff-handling" type="button"><svg class="ui-icon" aria-hidden="true"><use href="#ui-list"/></svg>反馈办理</button>
         <button class="nav-button" data-staff-page="matching" aria-controls="staff-matching" type="button"><svg class="ui-icon" aria-hidden="true"><use href="#ui-route"/></svg>事项匹配</button>
         <button class="nav-button" data-staff-page="numbering" aria-controls="staff-numbering" type="button"><svg class="ui-icon" aria-hidden="true"><use href="#ui-hash"/></svg>编号规则</button>
+        <button class="nav-button" data-staff-page="faq" aria-controls="staff-faq" type="button"><svg class="ui-icon" aria-hidden="true"><use href="#ui-help"/></svg>常见问题</button>
         <span id="sync-indicator" class="sync-state" role="status">正在同步</span>
         <button type="button" id="staff-arrivals" hidden aria-live="polite"></button>
       </nav>
+      <section class="panel" id="staff-faq" aria-labelledby="faq-heading" hidden></section>
+      <dialog class="service-dialog" id="faq-editor" aria-labelledby="faq-title">
+        <div class="dialog-head"><h2 id="faq-title">新增问答</h2>
+          <button class="dismiss" type="button" aria-label="关闭" data-dismiss>×</button>
+        </div>
+        <form id="faq-form">
+          <div class="field"><label for="faq-question">读者的问题</label>
+            <input id="faq-question" required maxlength="120" placeholder="例如，校外访问电子期刊需要先登录吗？"></div>
+          <div class="field"><label for="faq-category">分类</label>
+            <input id="faq-category" list="faq-categories" required maxlength="30" placeholder="选择已有分类或输入新分类">
+            <datalist id="faq-categories"></datalist></div>
+          <div class="field"><label for="faq-answer">答复</label>
+            <textarea id="faq-answer" required maxlength="1500" placeholder="写明读者接下来可以怎么做，发布前请核实信息。"></textarea></div>
+          <div class="field"><label for="faq-keywords">匹配关键词（选填）</label>
+            <input id="faq-keywords" maxlength="160" placeholder="用空格或逗号分隔，例如 校外 期刊 登录失败"></div>
+          <p id="faq-error" role="alert" class="inline-error" hidden></p>
+          <div class="action-row">
+            <button class="button" type="submit" value="publish">发布问答</button>
+            <button class="button button-secondary" type="submit" value="draft">保存草稿</button>
+          </div>
+        </form>
+      </dialog>
       <section class="panel" id="staff-overview" aria-label="工作台概览" hidden>
         <div id="staff-dashboard"></div>
         <p class="staff-notice" id="staff-dashboard-status" role="status">正在读取工作台概览…</p>
@@ -1197,7 +1314,7 @@
   const staffSaveMessage = get("staff-save-message");
   const staffReplyHint = get("staff-reply-hint");
   const views = {
-    entry: get("view-entry"),
+    entry: get("view-entry"), faq: get("view-faq"),
     query: get("view-query"),
     staff: get("view-staff")
   };
@@ -1285,6 +1402,10 @@
       if (mysqlMode) refreshStaff(undefined, { includeRules: true });
       else renderStaff();
     }
+    if (view === "faq") {
+      faq.renderList();
+      faq.refresh();
+    }
     if (view === "entry") refreshContacts();
     if (view === "query" && shouldFocus) showQueryLookup();
     if (!shouldFocus) return;
@@ -1296,6 +1417,8 @@
     for (const [key, [panel]] of Object.entries(entryPanels)) panel.hidden = key !== name;
     const heading = entryPanels[name][1];
     views.entry.dataset.panel = name;
+    get("faq-strip").hidden = name !== "picker" || !faq.hasQuestions();
+    if (name === "form") faq.suggest();
     if (name === "form" || name === "receipt") {
       const contactPanel = get("assistant-contacts");
       if (name === "receipt") get("receipt").append(contactPanel);
@@ -1414,10 +1537,13 @@
 
   function renderContacts(error = false) {
     const campus = campusControl.value;
+    const direct = selectedCategory === "assistant";
+    get("assistant-contacts").hidden = !direct && (!campus || campus === "online");
     const matching = contacts.filter(person => !campus || person.campus === campus);
-    const snapshot = JSON.stringify([campus, matching, error, contactsLoaded]);
+    const snapshot = JSON.stringify([direct, views.entry.dataset.panel, campus, matching, error, contactsLoaded]);
     if (snapshot === contactSnapshot) return;
     contactSnapshot = snapshot;
+    get("contact-heading").textContent = campus && matching.length ? campuses[campus].label + " · 在岗助管" : "在岗图书馆助管";
     const list = get("contact-list");
     list.replaceChildren();
     const message = get("contact-hint");
@@ -1428,18 +1554,19 @@
       return;
     }
     message.textContent = (mysqlMode ? "" : "示例账号，仅供演示。") +
-      "复制账号后，在飞书或微信中搜索联系。聊天内容不会自动记入反馈。";
+      "复制账号，在飞书或微信中联系。";
+    const limit = direct ? 2 : 1;
     const more = element("details");
-    more.append(element("summary", "查看其余 " + (matching.length - 2) + " 位助管"));
+    if (matching.length > limit) more.append(element("summary", "查看其余 " + (matching.length - limit) + " 位助管"));
     for (const [index, person] of matching.entries()) {
       const card = element("article", "", "contact-person");
-      card.append(element("strong", person.name + " · " + person.topic),
-        element("div", campuses[person.campus].label, "field-help"),
-        copyAccount("飞书号", person.feishu));
+      card.append(element("strong", person.name + " · " + person.topic));
+      if (!campus) card.append(element("div", campuses[person.campus].label, "field-help"));
+      card.append(copyAccount("飞书号", person.feishu));
       if (person.wechat) card.append(copyAccount("微信号", person.wechat));
-      (index < 2 ? list : more).append(card);
+      (index < limit ? list : more).append(card);
     }
-    if (matching.length > 2) list.append(more);
+    if (matching.length > limit) list.append(more);
   }
 
   async function refreshContacts() {
@@ -2125,7 +2252,7 @@
   const staffRuleCategory = get("staff-rule-category");
   const staffPages = {
     overview: get("staff-overview"), handling: get("staff-handling"),
-    matching: get("staff-matching"), numbering: get("staff-numbering")
+    faq: get("staff-faq"), matching: get("staff-matching"), numbering: get("staff-numbering")
   };
   const staffPageButtons = [...document.querySelectorAll("[data-staff-page]")];
   const newStaffTickets = new Set();
@@ -2144,6 +2271,7 @@
   function showStaffPage(page) {
     const navAbove = views.staff.getBoundingClientRect().top < 0;
     staffPage = page;
+    if (page === "faq") faq.refresh();
     if (page === "assistants") window.assistantStaff?.refresh();
     for (const [name, panel] of Object.entries(staffPages)) panel.hidden = name !== page;
     for (const button of staffPageButtons) {
@@ -2920,17 +3048,20 @@
     const content = get("guide-content");
     const staffView = views.staff && !views.staff.hidden;
     const staffGuide = [
+      ["如何维护常见问题？", "在「常见问题」选择「新增问答」，填写读者常用的说法作为关键词。可以先保存草稿，核实后发布。过时的答复可随时下架。"],
+      ["如何更新助管名册？", "打开「图书馆助管」，按馆区或称呼找到助管。点击姓名查看账号，点击「编辑」修改在岗状态和公开设置。"],
       ["如何分派一条新反馈？", "在概览点击「待分派」，打开一条反馈，核对推荐理由并选择办理部门。首次分派后，后续转办仍沿用原回执号。"],
       ["哪些内容会显示给读者？", "读者能看到办理状态、公开进展、预计周期和您保存的回复。办结前请核实回复内容，办结后这条反馈会锁定。"],
       ["如何登记电话或邮件？", "打开「反馈办理」中的「补录反馈」，填写来源和摘要。登记后，请把回执号和查询码一并告知读者。"]
     ];
     const readerGuide = [
+      ["在哪里找现成的答复？", "点「常见问题」搜索或按分类查找。填写反馈时也会推荐相关答案，展开查看后可以继续填写。"],
       ["选哪类反馈更合适？", "想了解规则，选「日常咨询」。希望调整服务，选「意见建议」。设备坏了，选「设施报修」。遇到服务或秩序问题，选「服务投诉」。"],
       ["如何找到馆员回复？", mysqlMode ? "提交后保存回执图片，点「查看办理进度」。回到这里时，点「查进度」并填写编号和查询码，也可以粘贴复制的整份回执。" : "在「查进度」里点选本次提交的记录，或输入反馈编号。此页面的本次记录会在刷新时清除。"],
       ["想推荐一本书怎么办？", "打开「资源荐购」，根据图书或资源类型选择馆方提供的对应渠道。"]
     ];
     const help = staffView && mysqlMode ? staffGuide : readerGuide;
-    if (staffDemo) help.push(["演示操作会保存到哪里？", "这一页使用虚构反馈。刷新页面即可恢复样例，办理结果可在「查看读者侧进度」里预览。"]);
+    if (staffDemo) help.push(["演示操作会保存到哪里？", "常见问答保存在本浏览器。反馈办理和助管名册使用本页模拟数据，刷新后恢复示例。"]);
     content.replaceChildren();
     for (const [question, answer] of help) {
       const item = element("details");
@@ -2960,6 +3091,368 @@
       message.textContent = "请复制上方已选中的网址。";
     }
   });
+  function initializeFaq() {
+    const staff = Boolean(views.staff && !views.entry);
+    const live = mysqlMode && !staffDemo;
+    const path = staff ? "/staff/faq" : "/faq";
+    const storageKey = "nankai-library-feedback-demo.faq.v1";
+    const examples = [
+      {
+        "id": 1,
+        "category": "资源使用",
+        "question": "在校外打不开电子期刊，怎么办？",
+        "answer": "先从图书馆官网的校外访问入口完成身份认证，再从数据库列表进入期刊平台。若仍提示未登录，请在“日常咨询”中写明数据库名称和报错提示，便于馆员排查。",
+        "keywords": "校外 电子期刊 访问数据库 登录失败 无法登录 认证失败 知网 下载全文 校外访问",
+        "published": true,
+        "version": 1
+      },
+      {
+        "id": 2,
+        "category": "空间设施",
+        "question": "阅览室里有人大声说话，可以联系谁？",
+        "answer": "点“联系图书馆助管”，选择馆区后查看负责该区域的在岗助管。复制飞书号或微信号联系对方，说明楼层和位置。需要馆员跟进时，可以提交服务投诉。",
+        "keywords": "噪音 吵闹 太吵 说话 大声交谈 安静 巡视 助管 微信 飞书",
+        "published": true,
+        "version": 1
+      },
+      {
+        "id": 3,
+        "category": "资源使用",
+        "question": "想推荐图书馆购买一本书，去哪里申请？",
+        "answer": "在“我要反馈”中选择“资源荐购”，根据需要进入纸本图书荐购、纸电同采或电子资源荐购。准备好书名、作者或 ISBN，方便查找。",
+        "keywords": "荐购 买书 采购 新书 推荐图书 买一本书",
+        "published": true,
+        "version": 1
+      },
+      {
+        "id": 4,
+        "category": "空间设施",
+        "question": "座位预约成功了，却有人占座，怎么办？",
+        "answer": "先核对预约的馆区、时间和座位号。需要现场帮助时，可联系负责该区域的在岗助管或服务台。希望馆员跟进时，请在“服务投诉”中注明座位号和发生时间。",
+        "keywords": "座位 预约 占座 座位被占 抢座 自习室",
+        "published": true,
+        "version": 1
+      },
+      {
+        "id": 5,
+        "category": "空间设施",
+        "question": "自助借还机或插座坏了，怎样报修？",
+        "answer": "选择“设施报修”，填写馆区和故障现象。知道楼层、座位号或设备编号时，可补充在“具体位置”里，方便工作人员定位。",
+        "keywords": "自助借还机 插座 设备 坏了 故障 报修 桌椅 照明",
+        "published": true,
+        "version": 1
+      },
+      {
+        "id": 6,
+        "category": "借阅服务",
+        "question": "借的书找不到了，怎么咨询赔偿？",
+        "answer": "在“日常咨询”里说明书名和遗失情况，询问补办或赔偿办法。若对已有赔偿决定有异议，可通过“服务投诉”说明需要复核的事项。",
+        "keywords": "丢书 遗失 丢了 赔偿 赔书 找不到书",
+        "published": true,
+        "version": 1
+      },
+      {
+        "id": 7,
+        "category": "反馈办理",
+        "question": "提交后，怎样查询进度和答复？",
+        "answer": "提交后可直接点“查看办理进度”。再次查询时，打开“查进度”，按回执填写反馈编号和查询码。静态演示只使用本页编号，刷新页面后示例外的反馈会清除。",
+        "keywords": "回执 查询码 编号 进度 回复 答复 怎么查",
+        "published": true,
+        "version": 1
+      },
+      {
+        "id": 8,
+        "category": "反馈办理",
+        "question": "直接联系助管后，还需要填写反馈吗？",
+        "answer": "如果现场问题已经解决，可以直接结束沟通。需要馆员继续办理或保留记录时，请另行提交反馈。飞书或微信聊天内容不会自动写入系统。",
+        "keywords": "助管 联系 馆员 反馈记录 飞书 微信",
+        "published": true,
+        "version": 1
+      }
+    ];
+    const page = staff ? staffPages.faq : views.faq;
+    const fields = ["question", "answer", "category", "keywords"];
+    let items = [];
+    let editing = null;
+    let request = 0;
+    let loading = false;
+    let snapshot;
+    let savePending = false;
+
+    page.innerHTML = `
+      <div class="form-header">
+        <h2 id="faq-heading" tabindex="-1">常见问题</h2>
+        ${staff ? '<button type="button" id="faq-new" class="button">新增问答</button>' : ''}
+      </div>
+      <p class="subline" id="faq-intro"></p>
+      <div class="directory-tools">
+        <input type="search" id="faq-search" maxlength="120" aria-label="搜索常见问题" placeholder="搜索问题或关键词，例如“校外访问”">
+        <select id="faq-filter" aria-label="问题分类"><option value="">全部分类</option></select>
+        ${staff ? '<select id="faq-status" aria-label="发布状态"><option value="">全部状态</option><option value="public">已发布</option><option value="hidden">未发布</option></select>' : ''}
+      </div>
+      <p class="field-help" id="faq-count" role="status">正在读取问答…</p>
+      <p id="faq-notice" role="status" hidden></p>
+      <div id="faq-list"></div>
+      ${staff ? '' : '<button type="button" id="faq-return" class="button button-secondary">没找到答案，继续反馈</button>'}`;
+    const search = get("faq-search");
+    const filter = get("faq-filter");
+    const list = get("faq-list");
+    const notice = get("faq-notice");
+    get("faq-intro").textContent = staff
+      ? live ? "只有已发布的问答会出现在读者页。"
+        : "静态演示仅在本浏览器保存问答。用同一浏览器打开本站读者页可查看发布效果。"
+      : "选择问题展开解答，或按分类和关键词查找。";
+
+    function action(label, handler) {
+      const button = element("button", label, "quiet-button");
+      button.type = "button";
+      button.addEventListener("click", handler);
+      return button;
+    }
+
+    function report(message) {
+      notice.textContent = message;
+      notice.hidden = !message;
+    }
+
+    function normalize(value) {
+      return value.normalize("NFKC").toLowerCase().replace(/[\s\p{P}]+/gu, "");
+    }
+
+    function matchScore(item, input, suggest) {
+      const query = normalize(input);
+      if (!query) return suggest ? 0 : 1;
+      const question = normalize(item.question);
+      if (query.length < 2 && suggest) return 0;
+      if (question && (question.includes(query) || query.includes(question))) return 100;
+      const keywords = item.keywords.split(/[，,、;；\s]+/).map(normalize).filter(Boolean);
+      if (keywords.some(word => word.includes(query))) return 80;
+      if (suggest) {
+        return keywords.reduce((score, word) =>
+          score + (word.length >= 2 && query.includes(word) ? word.length : 0), 0);
+      }
+      const text = [item.category, item.question, item.answer, item.keywords].join(" ").normalize("NFKC").toLowerCase();
+      return input.trim().toLowerCase().split(/\s+/).every(term => text.includes(term)) ? 10 : 0;
+    }
+
+    function matches(source, input, suggest = false) {
+      return source.map(item => ({ item, score: matchScore(item, input, suggest) }))
+        .filter(hit => hit.score > 0).sort((a, b) => b.score - a.score).map(hit => hit.item);
+    }
+
+    function answer(item, compact = false) {
+      const details = element("details", "", "directory-item");
+      details.dataset.faqId = item.id;
+      const summary = element("summary");
+      if (!compact) summary.append(element("span", item.category, "directory-meta"));
+      summary.append(element("span", item.question));
+      details.append(summary, element("p", item.answer, "faq-answer"));
+      if (!compact && item.updatedAt) {
+        const time = new Date(item.updatedAt).toLocaleString("zh-CN", {dateStyle:"medium", timeStyle:"short"});
+        details.append(element("p", "更新于 " + time, "directory-meta"));
+      }
+      return details;
+    }
+
+    function renderList() {
+      const expanded = new Set([...list.querySelectorAll("details[open]")].map(node => node.dataset.faqId));
+      const status = staff ? get("faq-status").value : "";
+      const subset = items.filter(item => (!filter.value || item.category === filter.value) &&
+        (!status || item.published === (status === "public")));
+      const found = matches(subset, search.value);
+      get("faq-count").textContent = found.length ? "共 " + found.length + " 条问答" :
+        items.length ? "没有匹配的问答，请减少关键词或切换分类。" : "暂无问答。";
+      list.replaceChildren();
+      if (!staff) get("faq-return").textContent = views.entry.dataset.panel === "form" ? "继续填写反馈" :
+        views.entry.dataset.panel === "receipt" ? "返回回执" : "没找到答案，去反馈";
+      for (const item of found) {
+        const details = answer(item);
+        details.open = expanded.has(String(item.id));
+        if (!staff) {
+          list.append(details);
+          continue;
+        }
+        const row = element("article", "", "directory-row");
+        const actions = element("div", "", "action-row");
+        actions.append(element("span", item.published ? "已发布" : "未发布", item.published ? "directory-live" : "directory-meta"),
+          action("编辑", () => edit(item)),
+          action(item.published ? "下架" : "发布", () => save(item, !item.published, false)));
+        row.append(details, actions);
+        list.append(row);
+      }
+    }
+
+    let suggestionKey;
+    function suggest() {
+      const area = get("faq-suggestions");
+      const results = matches(items, descriptionControl.value, true).slice(0, 2);
+      const key = results.map(item => item.id + ":" + (item.updatedAt || item.version)).join(",");
+      if (suggestionKey === key) return;
+      suggestionKey = key;
+      area.hidden = !results.length;
+      area.replaceChildren(element("strong", "可能有帮助的解答"));
+      for (const item of results) area.append(answer(item, true));
+    }
+
+    function resetFilters() {
+      search.value = filter.value = "";
+      if (staff) get("faq-status").value = "";
+    }
+
+    function openLibrary(item) {
+      resetFilters();
+      showView("faq");
+      if (!item) return;
+      const detail = [...list.children].find(node => node.dataset.faqId === String(item.id));
+      if (detail) {
+        detail.open = true;
+        focusAt(detail.firstElementChild);
+      }
+    }
+
+    function update(data) {
+      const current = JSON.stringify(data);
+      if (snapshot === current) return;
+      snapshot = current;
+      items = data;
+      const selected = filter.value;
+      const categories = [...new Set(items.map(item => item.category))];
+      setOptions(filter, categories.map(name => [name, name]), "全部分类");
+      if (categories.includes(selected)) filter.value = selected;
+      renderList();
+      if (staff) {
+        const names = new Set(["资源使用", "借阅服务", "空间设施", "反馈办理", ...categories]);
+        get("faq-categories").replaceChildren(...[...names].map(name => new Option(name, name)));
+      } else {
+        get("faq-picks").replaceChildren(...items.slice(0, 2).map(item => action(item.question, () => openLibrary(item))));
+        get("faq-strip").hidden = !items.length || views.entry.dataset.panel !== "picker";
+        suggest();
+      }
+    }
+
+    function localRows() {
+      const saved = localStorage.getItem(storageKey);
+      if (!saved) return examples;
+      const rows = JSON.parse(saved);
+      if (!Array.isArray(rows) || !rows.every(row => row && fields.every(key => typeof row[key] === "string") &&
+          Number.isSafeInteger(row.id) && typeof row.published === "boolean")) throw new Error("本地问答格式有误。");
+      return rows;
+    }
+
+    function storeLocal(body, existing) {
+      const rows = localRows();
+      const prior = existing && rows.find(row => row.id === existing.id);
+      if (existing && prior?.version !== existing.version) throw new Error("内容已更新，请重新打开问答。");
+      if (rows.some(row => row.id !== existing?.id && normalize(row.question) === normalize(body.question))) {
+        throw new Error("已有同名问题，请编辑原问答。");
+      }
+      const id = existing?.id ?? Math.max(0, ...rows.map(row => row.id)) + 1;
+      const item = {...body, id, version:(prior?.version || 0) + 1, updatedAt:new Date().toISOString()};
+      localStorage.setItem(storageKey, JSON.stringify([item, ...rows.filter(row => row.id !== id)]));
+    }
+
+    async function refresh(force = false) {
+      if (loading && !force) return;
+      const revision = ++request;
+      loading = true;
+      try {
+        const data = live ? await api(path) : localRows();
+        if (request !== revision) return;
+        update(staff || live ? data : data.filter(item => item.published));
+        if (notice.dataset.failed) {
+          delete notice.dataset.failed;
+          report("");
+        }
+      } catch {
+        if (request !== revision) return;
+        update(live ? [] : examples);
+        notice.dataset.failed = "true";
+        report(live ? "暂时无法读取问答，稍后将自动重试。" : "无法访问浏览器存储，当前仅显示示例问答。");
+      } finally {
+        if (request === revision) loading = false;
+      }
+    }
+
+    function edit(item) {
+      editing = item;
+      get("faq-title").textContent = item ? "编辑问答" : "新增问答";
+      for (const key of fields) get("faq-" + key).value = item?.[key] || "";
+      get("faq-error").hidden = true;
+      get("faq-form").querySelector('[value="publish"]').textContent = item?.published ? "更新并发布" : "发布问答";
+      get("faq-form").querySelector('[value="draft"]').hidden = Boolean(item?.published);
+      get("faq-editor").showModal();
+    }
+
+    async function save(item, published, fromForm) {
+      if (savePending) return;
+      const dialog = get("faq-editor");
+      const body = {published};
+      for (const key of fields) body[key] = fromForm ? get("faq-" + key).value.trim() : item[key];
+      const error = get("faq-error");
+      if (!body.category || !normalize(body.question) || !body.answer) {
+        error.textContent = "请填写问题、分类和答复。";
+        error.hidden = false;
+        return;
+      }
+      savePending = true;
+      dialog.inert = true;
+      list.inert = true;
+      try {
+        if (live) {
+          if (item) body.version = item.version;
+          await api(path + (item ? "/" + item.id : ""), item ? "PATCH" : "POST", body);
+        } else if (navigator.locks) {
+          await navigator.locks.request(storageKey, () => storeLocal(body, item));
+        } else {
+          storeLocal(body, item);
+        }
+        if (fromForm) {
+          dialog.close();
+          resetFilters();
+        }
+        report(published ? "问答已发布。" : fromForm ? "草稿已保存。" : "问答已下架，可重新发布。");
+        await refresh(true);
+      } catch (failure) {
+        const canExplain = failure.status || (!live && failure.name === "Error");
+        const message = canExplain ? failure.message : "保存失败，请检查连接或浏览器存储后重试。";
+        if (fromForm) {
+          error.textContent = message;
+          error.hidden = false;
+        } else report(message);
+      } finally {
+        dialog.inert = false;
+        list.inert = false;
+        savePending = false;
+      }
+    }
+
+    search.addEventListener("input", renderList);
+    filter.addEventListener("change", renderList);
+    if (staff) {
+      get("faq-status").addEventListener("change", renderList);
+      get("faq-new").onclick = () => edit(null);
+      get("faq-editor").addEventListener("cancel", event => {
+        if (savePending) event.preventDefault();
+      });
+      get("faq-form").onsubmit = event => {
+        event.preventDefault();
+        save(editing, event.submitter?.value === "publish", true);
+      };
+    } else {
+      get("faq-return").onclick = () => showView("entry");
+      get("faq-all").onclick = () => openLibrary();
+      descriptionControl.addEventListener("input", suggest);
+    }
+    const visible = () => !document.hidden && (staff ? !page.hidden : !page.hidden || !views.entry.hidden);
+    if (live) window.setInterval(() => { if (visible()) refresh(); }, 3000);
+    else window.addEventListener("storage", event => {
+      if (event.key === storageKey || event.key === null) refresh(true);
+    });
+    document.addEventListener("visibilitychange", () => { if (visible()) refresh(); });
+    refresh();
+    return { refresh, suggest, renderList, hasQuestions: () => items.length > 0 };
+  }
+  const faq = initializeFaq();
   if (views.staff && mysqlMode) initializeStaff();
   if (views.entry) initializeReader();
   else showView("staff", false);
